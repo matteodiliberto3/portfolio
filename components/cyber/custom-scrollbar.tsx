@@ -26,12 +26,16 @@ export function CustomScrollbar() {
   const pathname = usePathname();
   const railRef = useRef<HTMLDivElement | null>(null);
   const thumbRef = useRef<HTMLDivElement | null>(null);
+  const fillRef = useRef<HTMLDivElement | null>(null);
 
   const [scrollable, setScrollable] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
   const [isNearEdge, setIsNearEdge] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [accentColor, setAccentColor] = useState<string | null>(null);
+  const [scrollColors, setScrollColors] = useState<{
+    base: string | null;
+    fill: string | null;
+  }>({ base: null, fill: null });
 
   const scrollTimerRef = useRef<number | null>(null);
   const edgeLeaveTimerRef = useRef<number | null>(null);
@@ -96,18 +100,72 @@ export function CustomScrollbar() {
     }
 
     const cards = document.querySelectorAll<HTMLElement>("[data-scroll-accent]");
-    let nextAccent: string | null = null;
+    let nextBase: string | null = null;
+    let nextFill: string | null = null;
+    let nextProgress = 0;
+
     if (cards.length > 0) {
-      const thresholdY = viewH * 0.58;
-      for (let i = cards.length - 1; i >= 0; i--) {
+      const headerEl = document.querySelector<HTMLElement>(".cyber-topbar");
+      const headerBottom = headerEl
+        ? Math.max(0, headerEl.getBoundingClientRect().bottom)
+        : 0;
+
+      const progresses: number[] = [];
+      for (let i = 0; i < cards.length; i++) {
         const rect = cards[i].getBoundingClientRect();
-        if (rect.top <= thresholdY && rect.bottom > 80) {
-          nextAccent = cards[i].dataset.scrollAccent || null;
+        const startY =
+          i === 0
+            ? Math.min(viewH * 0.6, headerBottom + 335)
+            : Math.min(viewH * 0.88, headerBottom + 660);
+        const endY = headerBottom + 48 + i * 24;
+        const span = Math.max(1, startY - endY);
+        const p = clamp((startY - rect.top) / span, 0, 1);
+        progresses.push(p);
+      }
+
+      let activeIdx = -1;
+      for (let i = cards.length - 1; i >= 0; i--) {
+        if (progresses[i] > 0) {
+          activeIdx = i;
           break;
         }
       }
+
+      if (activeIdx >= 0) {
+        const prevColor =
+          activeIdx > 0 ? cards[activeIdx - 1].dataset.scrollAccent || null : null;
+        const activeColor = cards[activeIdx].dataset.scrollAccent || null;
+        nextBase = prevColor;
+        nextFill = activeColor;
+        nextProgress = progresses[activeIdx];
+
+        const lastRect = cards[cards.length - 1].getBoundingClientRect();
+        if (activeIdx === cards.length - 1 && lastRect.top < headerBottom) {
+          const lastVisHeight = Math.max(0, lastRect.bottom - headerBottom);
+          const exitFade = clamp(
+            lastVisHeight / Math.max(120, lastRect.height * 0.45),
+            0,
+            1,
+          );
+          if (exitFade < 1) {
+            nextBase = null;
+            nextFill = activeColor;
+            nextProgress = exitFade;
+          }
+        }
+      }
     }
-    setAccentColor((prev) => (prev === nextAccent ? prev : nextAccent));
+
+    const fillEl = fillRef.current;
+    if (fillEl) {
+      fillEl.style.transform = `scaleY(${nextProgress.toFixed(4)})`;
+    }
+
+    setScrollColors((prev) =>
+      prev.base === nextBase && prev.fill === nextFill
+        ? prev
+        : { base: nextBase, fill: nextFill },
+    );
   }, []);
 
   const scheduleSync = useCallback(() => {
@@ -330,6 +388,13 @@ export function CustomScrollbar() {
 
   const visible = scrollable && mode !== "idle";
   const surface = pathname === "/note" ? "light" : "dark";
+  const isAccented = Boolean(scrollColors.base || scrollColors.fill);
+  const accentVars: CSSProperties | undefined = isAccented
+    ? ({
+        ...(scrollColors.base ? { ["--sb-base" as string]: scrollColors.base } : null),
+        ...(scrollColors.fill ? { ["--sb-fill" as string]: scrollColors.fill } : null),
+      } as CSSProperties)
+    : undefined;
 
   return (
     <div
@@ -338,19 +403,18 @@ export function CustomScrollbar() {
       data-visible={visible ? "true" : "false"}
       data-mode={mode}
       data-surface={surface}
-      data-accented={accentColor ? "true" : "false"}
-      style={
-        accentColor
-          ? ({ ["--sb-accent" as string]: accentColor } as CSSProperties)
-          : undefined
-      }
+      data-accented={isAccented ? "true" : "false"}
+      data-has-base={scrollColors.base ? "true" : "false"}
+      style={accentVars}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
       onLostPointerCapture={handleLostPointerCapture}
     >
       <div ref={railRef} className="cyber-scrollbar-rail">
-        <div ref={thumbRef} className="cyber-scrollbar-thumb" />
+        <div ref={thumbRef} className="cyber-scrollbar-thumb">
+          <div ref={fillRef} className="cyber-scrollbar-thumb-fill" />
+        </div>
       </div>
     </div>
   );

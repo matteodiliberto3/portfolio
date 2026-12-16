@@ -3216,6 +3216,7 @@ html[data-intro-hold] .portrait-mask img {
   left: 0;
   width: 100%;
   min-height: 44px;
+  overflow: hidden;
   border-radius: 0;
   background-color: #7c797a;
   box-shadow: 0 0 0 1px rgba(1, 1, 1, 0.35);
@@ -3223,17 +3224,27 @@ html[data-intro-hold] .portrait-mask img {
   transition: background-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+.cyber-scrollbar-thumb-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--sb-fill, transparent);
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  will-change: transform;
+  pointer-events: none;
+}
+
 .cyber-scrollbar[data-mode="edge"] .cyber-scrollbar-thumb {
   background-color: #9b989c;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cyber-scrollbar[data-visible="true"]:not([data-accented="true"]):hover .cyber-scrollbar-thumb {
+  .cyber-scrollbar[data-visible="true"]:not([data-has-base="true"]):hover .cyber-scrollbar-thumb {
     background-color: #f4f3fa;
   }
 }
 
-.cyber-scrollbar[data-mode="drag"]:not([data-accented="true"]) .cyber-scrollbar-thumb {
+.cyber-scrollbar[data-mode="drag"]:not([data-has-base="true"]) .cyber-scrollbar-thumb {
   background-color: #f4f3fa;
 }
 
@@ -3253,8 +3264,9 @@ html[data-intro-hold] .portrait-mask img {
   }
 }
 
-.cyber-scrollbar[data-accented="true"] .cyber-scrollbar-thumb {
-  background-color: var(--sb-accent);
+.cyber-scrollbar[data-has-base="true"] .cyber-scrollbar-thumb {
+  transition: none;
+  background-color: var(--sb-base);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3266,7 +3278,7 @@ html[data-intro-hold] .portrait-mask img {
     transition: opacity 120ms ease;
   }
 
-  .cyber-scrollbar-thumb {
+  .cyber-scrollbar:not([data-has-base="true"]) .cyber-scrollbar-thumb {
     transition: background-color 180ms ease;
   }
 }
