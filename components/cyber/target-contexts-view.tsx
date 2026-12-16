@@ -25,6 +25,7 @@ import {
   SANS_FONT,
 } from "@/components/cyber/dither-primitives";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { trackEvent, useSectionTracking } from "@/lib/analytics";
 import { getLocalizedPath } from "@/lib/i18n";
 
 function isBuyerSegmentKey(value: string): value is BuyerSegmentKey {
@@ -226,6 +227,7 @@ export function TargetContextsView() {
   const stageRef = useRef<HTMLElement | null>(null);
   const tabRefs = useRef<Partial<Record<BuyerSegmentKey, HTMLButtonElement | null>>>({});
   const cancelSequenceRef = useRef<(() => void) | null>(null);
+  const sectionContainerRef = useSectionTracking("per_chi", locale);
 
   const triggerSequence = useCallback((nextKey: BuyerSegmentKey) => {
     cancelSequenceRef.current?.();
@@ -233,6 +235,12 @@ export function TargetContextsView() {
 
     setActiveKey(nextKey);
     setRevealedKey(null);
+    trackEvent("segment_select", {
+      page: "per_chi",
+      section: "chooser",
+      segment: nextKey,
+      locale,
+    });
 
     if (typeof window === "undefined") return;
 
@@ -314,7 +322,7 @@ export function TargetContextsView() {
       if (fallbackTimer) window.clearTimeout(fallbackTimer);
       if (revealTimer) window.clearTimeout(revealTimer);
     };
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     let mountTimer = 0;
@@ -376,6 +384,7 @@ export function TargetContextsView() {
 
   return (
     <div
+      ref={sectionContainerRef}
       style={{
         background: PALETTE.bg,
         color: PALETTE.ink,
@@ -387,6 +396,7 @@ export function TargetContextsView() {
        * FASCIA 1 — TITOLO + SELEZIONE CONTESTO (occupa la prima schermata)
        * =================================================================== */}
       <section
+        data-track-section="chooser"
         aria-labelledby="per-chi-heading"
         style={{
           minHeight: "calc(100svh - 54px)",
@@ -495,6 +505,7 @@ export function TargetContextsView() {
       <section
         ref={stageRef}
         id="per-chi-stage"
+        data-track-section="stage"
         aria-live="polite"
         aria-label={t.perChi.stageAriaLabel}
         style={{
@@ -663,6 +674,15 @@ export function TargetContextsView() {
                     <Link
                       href={getLocalizedPath("prenota", locale)}
                       className={`cyber-segment-btn ${segment.buttonClass}`}
+                      onClick={() =>
+                        trackEvent("cta_click", {
+                          page: "per_chi",
+                          section: `panel_${key}`,
+                          target: "prenota",
+                          segment: key,
+                          locale,
+                        })
+                      }
                     >
                       {segment.cta}
                       <ArrowIcon direction="right" variant="display" />

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Antonio, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { PostHogProvider } from "@/components/analytics/posthog-provider";
 import { CustomScrollbar } from "@/components/cyber/custom-scrollbar";
 import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { JsonLd } from "@/components/json-ld";
@@ -57,11 +58,13 @@ export function LocaleRootLayout({
             serviceJsonLd(locale),
           ])}
         />
-        <LocaleProvider initialLocale={locale}>
-          <ViewTransitionBridge />
-          <CustomScrollbar />
-          {children}
-        </LocaleProvider>
+        <PostHogProvider>
+          <LocaleProvider initialLocale={locale}>
+            <ViewTransitionBridge />
+            <CustomScrollbar />
+            {children}
+          </LocaleProvider>
+        </PostHogProvider>
         <Analytics />
       </body>
     </html>

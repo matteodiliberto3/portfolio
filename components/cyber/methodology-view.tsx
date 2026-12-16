@@ -12,6 +12,7 @@ import {
   type DitherSceneKind,
 } from "@/components/cyber/dither-primitives";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { trackEvent, useSectionTracking } from "@/lib/analytics";
 import { getLocalizedPath } from "@/lib/i18n";
 
 const RE_PILLARS: Array<{
@@ -50,6 +51,7 @@ export function MethodologyView() {
   const [exploitActive, setExploitActive] = useState(false);
   const pillar0Ref = useRef<HTMLDivElement | null>(null);
   const pillar1Ref = useRef<HTMLDivElement | null>(null);
+  const sectionContainerRef = useSectionTracking("metodologia", locale);
 
   useEffect(() => {
     const checkScrollCards = () => {
@@ -88,6 +90,7 @@ export function MethodologyView() {
 
   return (
     <div
+      ref={sectionContainerRef}
       style={{
         background: PALETTE.bg,
         color: PALETTE.ink,
@@ -152,6 +155,7 @@ export function MethodologyView() {
                 <div
                   key={item.id}
                   ref={idx === 0 ? pillar0Ref : idx === 1 ? pillar1Ref : undefined}
+                  data-track-section={`pillar_${item.id}`}
                   data-scroll-accent={item.color}
                   style={{
                     position: "sticky",
@@ -243,6 +247,7 @@ export function MethodologyView() {
           </div>
 
           <div
+            data-track-section="closing"
             style={{
               paddingTop: "24px",
               display: "flex",
@@ -268,6 +273,14 @@ export function MethodologyView() {
               <Link
                 href={getLocalizedPath("prenota", locale)}
                 className="cyber-action-primary"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    page: "metodologia",
+                    section: "closing",
+                    target: "prenota",
+                    locale,
+                  })
+                }
                 style={{
                   padding: "14px 24px",
                   minHeight: "48px",

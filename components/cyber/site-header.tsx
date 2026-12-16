@@ -6,6 +6,7 @@ import { ArrowIcon } from "@/components/cyber/arrow-icon";
 import { LanguageSwitcher } from "@/components/cyber/language-switcher";
 import { FixedLocaleLabel } from "@/components/i18n/fixed-locale-label";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { trackEvent } from "@/lib/analytics";
 import { getDictionary, getLocalizedPath, LOCALES, type RouteKey } from "@/lib/i18n";
 
 const NAV_ROUTES: ReadonlyArray<{ key: Exclude<RouteKey, "prenota"> }> = [
@@ -112,7 +113,18 @@ export function SiteHeader({
           })}
         </nav>
 
-        <Link href={getLocalizedPath("prenota", locale)} className="cyber-topbar-cta">
+        <Link
+          href={getLocalizedPath("prenota", locale)}
+          className="cyber-topbar-cta"
+          onClick={() =>
+            trackEvent("cta_click", {
+              page: active,
+              section: "header_topbar",
+              target: "prenota",
+              locale,
+            })
+          }
+        >
           <FixedLocaleLabel values={ALL_CTA_LABELS} active={t.header.cta} align="center" />
           <ArrowIcon direction="right" />
         </Link>

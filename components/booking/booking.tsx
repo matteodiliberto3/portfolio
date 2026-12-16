@@ -1,6 +1,6 @@
 "use client";
 
-import { track } from "@vercel/analytics";
+import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/cyber/arrow-icon";
 import { useI18n } from "@/components/i18n/locale-provider";
@@ -158,7 +158,7 @@ export function Booking() {
   };
 
   const pickDay = (d: string) => {
-    if (day == null) track("prenota_giorno");
+    if (day == null) trackEvent("prenota_giorno", { locale });
     setDay(d);
     setSlot(null);
     setSubmitError(null);
@@ -263,7 +263,7 @@ export function Booking() {
         meet: json.meet ?? null,
         demo: Boolean(json.demo),
       });
-      track("prenota_confermata", { demo: Boolean(json.demo) });
+      trackEvent("prenota_confermata", { locale, demo: Boolean(json.demo) });
     } catch {
       setSubmitError({ code: "connection" });
     } finally {
@@ -471,7 +471,7 @@ export function Booking() {
                         style={{ ["--i" as string]: Math.min(i, 9) }}
                         aria-pressed={selected}
                         onClick={() => {
-                          if (slot == null) track("prenota_orario");
+                          if (slot == null) trackEvent("prenota_orario", { locale });
                           setSlot(s);
                           setSubmitError(null);
                         }}
@@ -486,7 +486,7 @@ export function Booking() {
               )}
 
               {slot != null ? (
-                <form key={slot} className="bk-form" onSubmit={submit} noValidate>
+                <form key={slot} className="bk-form ph-no-capture" onSubmit={submit} noValidate>
                   <div className="bk-summary">
                     <span>
                       {b.selectedPrefix} <strong>{dayLabel(day, intlLocale)}</strong> {b.selectedGlue}{" "}

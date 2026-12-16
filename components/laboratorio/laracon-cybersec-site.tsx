@@ -18,6 +18,7 @@ import {
   type DitherSceneKind,
 } from "@/components/cyber/dither-primitives";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { trackEvent, useSectionTracking } from "@/lib/analytics";
 import { ENTITY, getLocalizedEntity } from "@/lib/entity";
 import { getLocalizedPath } from "@/lib/i18n";
 
@@ -293,9 +294,11 @@ export function LaraconCybersecSite() {
 
   const buyerSegments = useMemo(() => buildBuyerSegments(t.segments), [t.segments]);
   const buyer = buyerSegments[activeBuyer];
+  const sectionContainerRef = useSectionTracking("home", locale);
 
   return (
     <div
+      ref={sectionContainerRef}
       style={{
         background: PALETTE.bg,
         color: PALETTE.ink,
@@ -308,6 +311,7 @@ export function LaraconCybersecSite() {
        * =================================================================== */}
       <section
         id="hero"
+        data-track-section="hero"
         className="cyber-hero-section"
         aria-label={t.hero.ariaLabel}
         style={{
@@ -352,11 +356,33 @@ export function LaraconCybersecSite() {
                 gap: "12px",
               }}
             >
-              <Link href={getLocalizedPath("prenota", locale)} className="cyber-ghost-red">
+              <Link
+                href={getLocalizedPath("prenota", locale)}
+                className="cyber-ghost-red"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    page: "home",
+                    section: "hero",
+                    target: "prenota",
+                    locale,
+                  })
+                }
+              >
                 {t.hero.ctaPrimary}
                 <ArrowIcon direction="right" variant="display" />
               </Link>
-              <a href="#go-deeper" className="cyber-ghost-white">
+              <a
+                href="#go-deeper"
+                className="cyber-ghost-white"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    page: "home",
+                    section: "hero",
+                    target: "go_deeper",
+                    locale,
+                  })
+                }
+              >
                 {t.hero.ctaSecondary}
               </a>
             </div>
@@ -369,6 +395,7 @@ export function LaraconCybersecSite() {
        * =================================================================== */}
       <section
         id="go-deeper"
+        data-track-section="go_deeper"
         aria-label={t.goDeeper.ariaLabel}
         style={{
           minHeight: "88vh",
@@ -480,6 +507,7 @@ export function LaraconCybersecSite() {
        * =================================================================== */}
       <section
         id="risposte"
+        data-track-section="risposte"
         aria-label={t.risposte.ariaLabel}
         style={{ borderBottom: `1px solid ${PALETTE.slate}` }}
       >
@@ -615,6 +643,7 @@ export function LaraconCybersecSite() {
        * =================================================================== */}
       <section
         id="a-chi-mi-rivolgo"
+        data-track-section="targets_home"
         aria-label={t.targetsHome.ariaLabel}
         style={{
           position: "relative",
@@ -710,7 +739,15 @@ export function LaraconCybersecSite() {
                   aria-selected={isSelected}
                   aria-controls="home-buyer-tabpanel"
                   className="cyber-home-tab"
-                  onClick={() => setActiveBuyer(key)}
+                  onClick={() => {
+                    setActiveBuyer(key);
+                    trackEvent("segment_select", {
+                      page: "home",
+                      section: "targets_home",
+                      segment: key,
+                      locale,
+                    });
+                  }}
                   style={{
                     padding: "20px",
                     minHeight: "119px",
@@ -824,12 +861,33 @@ export function LaraconCybersecSite() {
                           href={getLocalizedPath("prenota", locale)}
                           className={`cyber-segment-solid ${seg.solidButtonClass}`}
                           style={ctaStyle}
+                          onClick={() =>
+                            trackEvent("cta_click", {
+                              page: "home",
+                              section: `targets_home_${key}`,
+                              target: "prenota",
+                              segment: key,
+                              locale,
+                            })
+                          }
                         >
                           {seg.cta}
                           <ArrowIcon direction="right" variant="display" />
                         </Link>
 
-                        <Link href={`${getLocalizedPath("perChi", locale)}#${key}`} className="cyber-home-deep-link">
+                        <Link
+                          href={`${getLocalizedPath("perChi", locale)}#${key}`}
+                          className="cyber-home-deep-link"
+                          onClick={() =>
+                            trackEvent("cta_click", {
+                              page: "home",
+                              section: `targets_home_${key}`,
+                              target: "per_chi",
+                              segment: key,
+                              locale,
+                            })
+                          }
+                        >
                           {t.targetsHome.deepLinkPrefix} {seg.shortLabel}
                           <ArrowIcon direction="right" />
                         </Link>
@@ -860,6 +918,7 @@ export function LaraconCybersecSite() {
        * =================================================================== */}
       <section
         id="conclusione"
+        data-track-section="conclusion"
         aria-label={t.conclusion.ariaLabel}
         style={{
           background: PALETTE.ink,
@@ -928,6 +987,14 @@ export function LaraconCybersecSite() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "center", marginTop: "8px" }}>
             <Link
               href={getLocalizedPath("prenota", locale)}
+              onClick={() =>
+                trackEvent("cta_click", {
+                  page: "home",
+                  section: "conclusion",
+                  target: "prenota",
+                  locale,
+                })
+              }
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -950,6 +1017,14 @@ export function LaraconCybersecSite() {
             </Link>
             <a
               href={PHONE_NUMBER}
+              onClick={() =>
+                trackEvent("cta_click", {
+                  page: "home",
+                  section: "conclusion",
+                  target: "phone",
+                  locale,
+                })
+              }
               style={{
                 padding: "16px 24px",
                 background: PALETTE.ink,
@@ -1069,6 +1144,14 @@ export function LaraconCybersecSite() {
               <Link
                 href={getLocalizedPath("prenota", locale)}
                 style={{ color: PALETTE.ink, textDecoration: "none" }}
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    page: "home",
+                    section: "footer",
+                    target: "prenota",
+                    locale,
+                  })
+                }
               >
                 {t.footer.bookingLabel}
               </Link>
