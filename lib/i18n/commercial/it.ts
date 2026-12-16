@@ -103,11 +103,11 @@ export const commercialIt: CommercialCopy = {
           "Formazione universitaria in informatica: sistemi, reti, sviluppo software e basi di sicurezza informatica.",
       },
       {
-        status: "FORMAZIONE IN CORSO",
-        title: "OffSec PEN-200 — formazione specialistica in corso",
+        status: "FORMAZIONE SPECIALISTICA IN CORSO",
+        title: "OffSec PEN-200",
         organization: "Offensive Security",
         detail:
-          "Corso pratico di penetration testing attualmente in svolgimento; il percorso formativo PEN-200 è distinto dalla certificazione OSCP, non ancora conseguita.",
+          "Percorso di formazione specialistica in penetration testing, focalizzato sulle metodologie di valutazione della sicurezza, sull'analisi delle vulnerabilità e sulle esercitazioni pratiche in ambienti controllati.",
       },
       {
         status: "PERCORSO FORMATIVO",
@@ -190,9 +190,9 @@ export const commercialIt: CommercialCopy = {
     ],
     problemStatement:
       "L'obiettivo non è accumulare segnalazioni teoriche, ma verificare cosa può essere effettivamente sfruttato e stabilire cosa correggere per primo.",
-    scopeHeading: "Che cosa viene verificato",
+    scopeHeading: "Possibili perimetri da valutare",
     scopeIntro:
-      "Ogni ingaggio viene valutato e definito in anticipo su uno scope esplicito e autorizzato. In base alla complessità, i perimetri possono essere affrontati autonomamente oppure in affiancamento con partner tecnici specializzati. I principali ambiti valutabili includono:",
+      "Ogni attività di security assessment viene preceduta da una valutazione del contesto, del perimetro tecnico e degli obiettivi aziendali. Su questa base vengono definite la metodologia, le condizioni operative e le modalità di esecuzione dell'incarico. I possibili perimetri e modalità valutabili prima dell'accettazione includono:",
     scopeItems: [
       {
         code: "01",
@@ -271,9 +271,9 @@ export const commercialIt: CommercialCopy = {
           "Consegna della documentazione esecutiva e tecnica e sessione di allineamento per rispondere alle domande del management o degli sviluppatori.",
       },
     ],
-    deliverablesHeading: "Che cosa riceve l'azienda",
+    deliverablesHeading: "Deliverable definibili nell'offerta",
     deliverablesIntro:
-      "Un penetration test è utile solo se produce chiarezza per chi decide e indicazioni concrete per chi deve correggere.",
+      "I deliverable effettivi (sintesi esecutiva, report tecnico, sessione di debriefing ed eventuale re-test) vengono definiti nell'offerta e nel perimetro concordato prima dell'avvio:",
     deliverables: [
       {
         audience: "PER IL MANAGEMENT",
@@ -301,15 +301,15 @@ export const commercialIt: CommercialCopy = {
     limitsItems: [
       "Ogni test viene eseguito esclusivamente previa autorizzazione scritta del titolare dei sistemi e su un perimetro definito.",
       "Le attività sono progettate per evitare interruzioni di servizio; i test potenzialmente impattanti vengono concordati in ambienti dedicati o finestre protette.",
-      "Per contesti particolarmente estesi o specialistici, la fattibilità e l'eventuale coinvolgimento di un partner tecnico qualificato vengono valutati con trasparenza prima dell'avvio.",
+      "Ogni incarico viene valutato preliminarmente in base a contesto, complessità, fattibilità tecnica e condizioni operative prima dell'accettazione.",
       "Un penetration test fotografa lo stato di sicurezza del perimetro nel momento della verifica e riduce significativamente il rischio, ma non equivale a una garanzia assoluta contro minacce future.",
     ],
     variablesTitle: "Da quali variabili dipende il preventivo",
     variablesItems: [
-      "Ampiezza del perimetro (numero di applicazioni, endpoint API, ruoli utente o indirizzi esposti).",
+      "Ampiezza del perimetro tecnico (applicazioni, endpoint API, ruoli utente o servizi esposti da valutare in fase di scoping).",
       "Complessità della logica applicativa e delle integrazioni con sistemi esterni.",
-      "Modalità di accesso concordata caso per caso (black-box, grey-box con account di test, oppure documentazione tecnica).",
-      "Eventuale inclusione di una sessione di verifica post-correzione (re-test), da concordare caso per caso.",
+      "Modalità di esecuzione concordabile caso per caso (black-box, grey-box con account di test o documentazione tecnica).",
+      "Deliverable inclusi nell'offerta (report tecnico, sintesi esecutiva, eventuale debriefing e re-test opzionale).",
     ],
     comparisonHeading: "Vulnerability Assessment o Penetration Testing?",
     comparisonIntro:
@@ -360,7 +360,7 @@ export const commercialIt: CommercialCopy = {
       "Prima di correggere tutto in modo disordinato, serve sapere con precisione che cosa è esposto, quanto è critico e da dove conviene iniziare.",
     methodologyHeading: "Come viene condotto un Vulnerability Assessment",
     methodologyIntro:
-      "Il processo è pensato per fotografare in modo ordinato il perimetro concordato senza introdurre complessità inutile:",
+      "Ogni attività di security assessment viene preceduta da una valutazione del contesto, del perimetro tecnico e degli obiettivi aziendali. Su questa base vengono definite metodologia, deliverable e condizioni operative:",
     methodologySteps: [
       {
         code: "01",
@@ -412,7 +412,7 @@ export const commercialIt: CommercialCopy = {
           "Evidenza delle azioni rapide ad alto impatto (quick win) rispetto agli interventi strutturali da pianificare.",
       },
     ],
-    deliverablesHeading: "Che cosa riceve l'azienda",
+    deliverablesHeading: "Deliverable definibili nell'offerta",
     deliverables: [
       {
         label: "INVENTARIO STRUTTURATO",

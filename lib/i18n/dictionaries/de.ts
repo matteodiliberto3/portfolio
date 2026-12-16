@@ -45,14 +45,14 @@ export const de: Dictionary = {
           "Über Matteo Di Liberto: unabhängiger Berater für offensive IT-Sicherheit mit Fokus auf Ethical Hacking, Penetrationstests und Schwachstellenanalysen in der Lombardei, Italien und remote.",
       },
       penetrationTesting: {
-        title: "Penetrationstests — Manuelle offensive Sicherheitsprüfungen",
+        title: "Penetrationstests — Sicherheitsprüfungen auf vereinbartem Scope",
         description:
-          "Manuelle Penetrationstests für Webanwendungen, APIs und exponierte Systeme für KMU, Softwarehäuser und Unternehmen. Reproduzierbare Nachweise und klare Prioritäten für die Behebung.",
+          "Manuelle Penetrationstests nach technischer Vorab-Bewertung (Scoping) für KMU, Softwarehäuser und Unternehmen. Kontextanalyse, manuelle Prüfung und Prioritäten für die Behebung.",
       },
       vulnerabilityAssessment: {
         title: "Schwachstellenanalyse — Systematische Risikobewertung & Priorisierung",
         description:
-          "Strukturierte Schwachstellenanalyse (Vulnerability Assessment) für Unternehmen: Erkennung, manuelle Bewertung und Priorisierung von Sicherheitslücken in Systemen, Zugriffen und Anwendungen.",
+          "Strukturierte Schwachstellenanalyse innerhalb validierter Scopes für Unternehmen: Vorab-Scoping, manuelle Bewertung und Priorisierung von Sicherheitslücken.",
       },
       collaborazioni: {
         title: "Partnerschaften — Unabhängige Sicherheitsprüfungen für MSPs, IT & Kanzleien",
@@ -70,17 +70,17 @@ export const de: Dictionary = {
       {
         name: "Penetrationstests",
         description:
-          "Manuelle Penetrationstests für Webanwendungen, APIs und Infrastrukturen mit Fokus auf Geschäftslogik-Schwächen, Authentifizierungs-Bypässe und reale Ausnutzbarkeit.",
+          "Manuelle Sicherheitsprüfungen auf vorab im Scoping bewerteten Perimetern und Modi mit Fokus auf Anwendungslogik, Zugriffskontrollen und reale Ausnutzbarkeit.",
       },
       {
         name: "Schwachstellenanalysen (Vulnerability Assessment)",
         description:
-          "Systematische Prüfung exponierter Angriffsflächen, Zugriffsrechte und Konfigurationen zur Erkennung und Priorisierung kritischer Schwachstellen.",
+          "Systematische Prüfung innerhalb validierter Scopes von exponierten Flächen, Zugriffsrechten und Konfigurationen zur Erkennung und Priorisierung von Schwachstellen.",
       },
       {
         name: "Ethical Hacking & Security Assessment",
         description:
-          "Gezielte offensive Sicherheitsprüfungen für Systeme, Anwendungen und Zugriffskontrollen innerhalb eines vereinbarten Scopes mit konkreten Handlungsempfehlungen.",
+          "Gezielte offensive Sicherheitsprüfungen nach technischer Kontextbewertung mit im vereinbarten Scope festgelegten Ergebnissen.",
       },
     ],
     faqs: [

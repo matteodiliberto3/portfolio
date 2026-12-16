@@ -103,11 +103,11 @@ export const commercialDe: CommercialCopy = {
           "Universitäres Informatikstudium mit Grundlagen in Systemen, Netzwerken, Softwareentwicklung und IT-Sicherheit.",
       },
       {
-        status: "AUSBILDUNG LAUFEND",
-        title: "OffSec PEN-200 — laufende Fachausbildung",
+        status: "LAUFENDE FACHAUSBILDUNG",
+        title: "OffSec PEN-200",
         organization: "Offensive Security",
         detail:
-          "Praxisorientierter Penetration-Testing-Kurs aktuell in Bearbeitung; der Kurs PEN-200 wird ausdrücklich von der OSCP-Zertifizierung unterschieden, die noch nicht erworben wurde.",
+          "Spezialisierte Ausbildung im Bereich Penetration Testing mit Fokus auf Sicherheitsbewertungsmethoden, Schwachstellenanalyse und praktische Übungen in kontrollierten Laborumgebungen.",
       },
       {
         status: "AUSBILDUNGSPROGRAMM",
@@ -190,9 +190,9 @@ export const commercialDe: CommercialCopy = {
     ],
     problemStatement:
       "Das Ziel ist keine Sammlung theoretischer Warnungen, sondern der Nachweis realer Ausnutzbarkeit und klarer Prioritäten für die Behebung.",
-    scopeHeading: "Was geprüft wird",
+    scopeHeading: "Mögliche Prüfbereiche zur Vorab-Bewertung",
     scopeIntro:
-      "Jeder Auftrag wird vorab auf Basis eines klaren, autorisierten Scopes geprüft. Je nach Komplexität erfolgen Prüfungen eigenständig oder gemeinsam mit spezialisierten technischen Partnern. Typische bewertbare Bereiche sind:",
+      "Jeder Sicherheitsprüfung geht eine Bewertung von Kontext, technischem Perimeter und Unternehmenszielen voraus. Auf dieser Grundlage werden Methodik, Rahmenbedingungen und Durchführungsmodalitäten vor Auftragsannahme definiert. Mögliche zu bewertende Bereiche und Modi sind:",
     scopeItems: [
       {
         code: "01",
@@ -271,9 +271,9 @@ export const commercialDe: CommercialCopy = {
           "Übergabe von Management- und Technikbericht sowie gemeinsame Durchsprache zur Klärung der Korrekturschritte.",
       },
     ],
-    deliverablesHeading: "Was Ihr Unternehmen erhält",
+    deliverablesHeading: "Im Angebot definierbare Ergebnisse",
     deliverablesIntro:
-      "Ein Penetrationstest stiftet nur dann Nutzen, wenn Geschäftsführung und Technik sofort damit arbeiten können.",
+      "Die konkreten Ergebnisse (Management-Zusammenfassung, technischer Bericht, Durchsprache und optionaler Re-Test) werden im Angebot und im vereinbarten Scope vor Start festgelegt:",
     deliverables: [
       {
         audience: "FÜR DIE GESCHÄFTSFÜHRUNG",
@@ -301,15 +301,15 @@ export const commercialDe: CommercialCopy = {
     limitsItems: [
       "Prüfungen erfolgen ausschließlich mit schriftlicher Autorisierung des Systeminhabers innerhalb des vereinbarten Scopes.",
       "Das Vorgehen vermeidet Betriebsunterbrechungen; potenziell kritische Tests finden in Testumgebungen oder abgestimmten Zeitfenstern statt.",
-      "Bei besonders umfangreichen oder hochspezialisierten Umgebungen werden Machbarkeit sowie eine mögliche Einbindung eines qualifizierten technischen Partners vorab transparent abgestimmt.",
+      "Jeder Auftrag wird vor Annahme anhand von Kontext, Komplexität, technischer Machbarkeit und Rahmenbedingungen bewertet.",
       "Ein Penetrationstest bewertet den vereinbarten Zustand zum Prüfzeitpunkt und senkt das Risiko deutlich, stellt jedoch keine absolute Garantie gegen zukünftige Bedrohungen dar.",
     ],
     variablesTitle: "Wovon der Aufwand abhängt",
     variablesItems: [
-      "Größe des Scopes (Anzahl von Anwendungen, API-Endpunkten, Benutzerrollen oder exponierten Systemen).",
+      "Umfang des technischen Scopes (Anwendungen, API-Endpunkte, Benutzerrollen oder exponierte Systeme aus dem Scoping).",
       "Komplexität der Geschäftslogik und externer Integrationen.",
-      "Im Einzelfall vereinbarter Prüfmodus (Black-Box oder Grey-Box mit Testkonten und Dokumentation).",
-      "Ob eine anschließende Nachprüfung (Re-Test) enthalten ist – individuell im Einzelfall vereinbar.",
+      "Im Einzelfall vereinbarer Prüfmodus (Black-Box oder Grey-Box mit Testkonten oder technischer Dokumentation).",
+      "Im Angebot definierte Ergebnisse (technischer Bericht, Management-Überblick, optionale Durchsprache und optionaler Re-Test).",
     ],
     comparisonHeading: "Schwachstellenanalyse oder Penetrationstest?",
     comparisonIntro:
@@ -360,7 +360,7 @@ export const commercialDe: CommercialCopy = {
       "Bevor unkoordiniert nachgebessert wird, braucht es Klarheit darüber, was exponiert ist, wie kritisch es ist und wo der größte Hebel liegt.",
     methodologyHeading: "Ablauf einer Schwachstellenanalyse",
     methodologyIntro:
-      "Das Vorgehen bildet den vereinbarten Scope systematisch ab, ohne den laufenden Betrieb zu stören:",
+      "Jeder Sicherheitsprüfung geht eine Bewertung von Kontext, technischem Perimeter und Unternehmenszielen voraus. Darauf aufbauend werden Methodik, Ergebnisse und Rahmenbedingungen definiert:",
     methodologySteps: [
       {
         code: "01",
@@ -412,7 +412,7 @@ export const commercialDe: CommercialCopy = {
           "Hervorhebung schneller Maßnahmen mit hoher Wirkung (Quick Wins) gegenüber strukturellen Anpassungen.",
       },
     ],
-    deliverablesHeading: "Was Ihr Unternehmen erhält",
+    deliverablesHeading: "Im Angebot definierbare Ergebnisse",
     deliverables: [
       {
         label: "VALIDIERTES INVENTAR",

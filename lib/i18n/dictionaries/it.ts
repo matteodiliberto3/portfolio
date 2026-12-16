@@ -45,14 +45,14 @@ export const it: Dictionary = {
           "Chi è Matteo Di Liberto: consulente indipendente in cybersecurity offensiva specializzato in Ethical Hacking, Penetration Testing e Vulnerability Assessment a Gallarate, Varese, Milano e in Lombardia.",
       },
       penetrationTesting: {
-        title: "Penetration Testing — Verifiche Manuali di Sicurezza",
+        title: "Penetration Testing — Verifiche di Sicurezza su Perimetro Concordato",
         description:
-          "Servizio di Penetration Testing manuale su applicazioni web, API e perimetri esposti per PMI, software house e aziende in Lombardia e Italia. Evidenze riproducibili e priorità operative di remediation.",
+          "Penetration Testing su perimetro valutato preliminarmente per PMI, software house e aziende a Gallarate, Varese, Milano e in Lombardia. Scoping tecnico, verifica manuale e priorità di remediation.",
       },
       vulnerabilityAssessment: {
         title: "Vulnerability Assessment — Analisi e Prioritizzazione Rischi",
         description:
-          "Servizio di Vulnerability Assessment per aziende e PMI: individuazione, validazione manuale e prioritizzazione delle vulnerabilità su sistemi, accessi e applicazioni prima di interventi mirati.",
+          "Vulnerability Assessment su perimetri definiti per aziende e PMI: scoping preliminare, individuazione, validazione manuale e prioritizzazione delle vulnerabilità su sistemi e applicazioni.",
       },
       collaborazioni: {
         title: "Collaborazioni — Partner Tecnico per MSP, IT, Software House e Studi Legali",
@@ -70,17 +70,17 @@ export const it: Dictionary = {
       {
         name: "Penetration Testing",
         description:
-          "Test d'intrusione manuale su applicazioni web, API e infrastrutture mirato a fallacie di logica di business, bypass di autenticazione e vulnerabilità reali.",
+          "Verifiche manuali di sicurezza su perimetro e modalità valutati preliminarmente in fase di scoping, mirate a debolezze applicative, controlli di accesso e vulnerabilità sfruttabili.",
       },
       {
         name: "Vulnerability Assessment",
         description:
-          "Valutazione sistematica delle superfici esposte, degli accessi e delle configurazioni per individuare e prioritizzare le vulnerabilità critiche.",
+          "Valutazione sistematica entro perimetri validati di superfici esposte, accessi e configurazioni per individuare, verificare manualmente e prioritizzare le vulnerabilità.",
       },
       {
         name: "Ethical Hacking & Security Assessment",
         description:
-          "Verifiche offensive mirate su sistemi, applicazioni e controlli di accesso su scope concordato, con indicazioni operative di remediation.",
+          "Verifiche offensive mirate su sistemi, applicazioni e controlli di accesso previa valutazione tecnica del contesto, con deliverable definiti nello scope concordato.",
       },
     ],
     faqs: [

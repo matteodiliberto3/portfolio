@@ -103,11 +103,11 @@ export const commercialEn: CommercialCopy = {
           "University studies in computer science covering systems, networking, software development, and information security fundamentals.",
       },
       {
-        status: "TRAINING IN PROGRESS",
-        title: "OffSec PEN-200 — specialized training in progress",
+        status: "SPECIALIZED TRAINING IN PROGRESS",
+        title: "OffSec PEN-200",
         organization: "Offensive Security",
         detail:
-          "Hands-on penetration testing course currently in progress; the PEN-200 training track is explicitly distinct from the OSCP certification, which has not yet been obtained.",
+          "Specialized penetration testing training focused on security assessment methodologies, vulnerability analysis, and hands-on exercises in controlled lab environments.",
       },
       {
         status: "TRAINING PROGRAM",
@@ -190,9 +190,9 @@ export const commercialEn: CommercialCopy = {
     ],
     problemStatement:
       "The goal is not to collect theoretical alerts, but to prove what can actually be exploited and clarify what must be fixed first.",
-    scopeHeading: "What gets tested",
+    scopeHeading: "Potential scopes to evaluate",
     scopeIntro:
-      "Every engagement is evaluated and scoped upfront under explicit authorization. Depending on complexity, perimeters can be delivered independently or alongside specialized technical partners. Core evaluable scopes include:",
+      "Every security assessment is preceded by an evaluation of context, technical perimeter, and business objectives. Methodology, operational conditions, and execution terms are defined on that basis prior to accepting an engagement. Potential scopes and modes evaluated upfront include:",
     scopeItems: [
       {
         code: "01",
@@ -271,9 +271,9 @@ export const commercialEn: CommercialCopy = {
           "Delivery of executive and technical reports followed by a walkthrough session to align with leadership and developers.",
       },
     ],
-    deliverablesHeading: "What your organization receives",
+    deliverablesHeading: "Deliverables defined in the agreed scope",
     deliverablesIntro:
-      "A penetration test only creates value if leadership understands the risk and engineers can act on the evidence immediately.",
+      "Actual deliverables (executive summary, technical report, debriefing session, and optional re-test) are defined in the proposal and agreed scope prior to kickoff:",
     deliverables: [
       {
         audience: "FOR LEADERSHIP",
@@ -301,15 +301,15 @@ export const commercialEn: CommercialCopy = {
     limitsItems: [
       "Testing is performed strictly under written authorization from the system owner within an explicitly defined scope.",
       "Activities are structured to avoid service disruption; potentially impactful checks are scheduled in staging or agreed maintenance windows.",
-      "For particularly broad or specialized environments, feasibility and any involvement of a qualified technical partner are evaluated transparently before kickoff.",
+      "Every engagement is evaluated upfront for context, complexity, technical feasibility, and operational conditions prior to acceptance.",
       "A penetration test evaluates the agreed scope at a point in time and substantially reduces exposure, without claiming an absolute guarantee against future threats.",
     ],
     variablesTitle: "What determines the quotation",
     variablesItems: [
-      "Size of the scope (number of applications, API endpoints, user roles, or exposed hosts).",
+      "Size of the technical scope (applications, API endpoints, user roles, or exposed surfaces evaluated during scoping).",
       "Complexity of business logic and third-party integrations.",
-      "Testing approach agreed case by case (black-box vs. grey-box with test accounts or technical documentation).",
-      "Whether a post-remediation verification (re-test) is included, agreed case by case.",
+      "Execution mode agreed case by case (black-box or grey-box with test accounts or technical documentation).",
+      "Deliverables included in the proposal (technical report, executive summary, optional debriefing, and optional re-test).",
     ],
     comparisonHeading: "Vulnerability Assessment or Penetration Testing?",
     comparisonIntro:
@@ -360,7 +360,7 @@ export const commercialEn: CommercialCopy = {
       "Before fixing everything blindly, you need an accurate picture of what is exposed, how critical it is, and what to tackle first.",
     methodologyHeading: "How a Vulnerability Assessment is executed",
     methodologyIntro:
-      "The workflow is built to map your agreed perimeter systematically without disrupting daily operations:",
+      "Every security assessment is preceded by an evaluation of context, technical perimeter, and business objectives. Methodology, deliverables, and operational conditions are defined on that basis:",
     methodologySteps: [
       {
         code: "01",
@@ -412,7 +412,7 @@ export const commercialEn: CommercialCopy = {
           "Highlighting high-impact quick wins alongside structural hardening tasks that require planning.",
       },
     ],
-    deliverablesHeading: "What your organization receives",
+    deliverablesHeading: "Deliverables defined in the agreed scope",
     deliverables: [
       {
         label: "VALIDATED INVENTORY",
