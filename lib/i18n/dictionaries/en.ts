@@ -59,6 +59,11 @@ export const en: Dictionary = {
         description:
           "Independent offensive cybersecurity partnerships for MSPs, IT providers, software houses, law firms, and GDPR advisors. Technical security verification alongside your team without replacing your IT provider.",
       },
+      sceglierePenetrationTester: {
+        title: "How to Choose a Penetration Tester for Your Business | Matteo Di Liberto",
+        description:
+          "A practical guide to selecting a penetration tester: technical competence, methodology, independence, scoping, formal authorization, reporting quality, and a 12-criterion Selection Framework.",
+      },
     },
   },
   jsonLd: {
@@ -193,6 +198,7 @@ export const en: Dictionary = {
     bookingLabel: "Book a call",
     penetrationTestingLabel: "Penetration Testing",
     vulnerabilityAssessmentLabel: "Vulnerability Assessment",
+    selectionGuideLabel: "How to choose a penetration tester",
   },
   perChi: {
     headingLine1: "RISK DOESN'T CHECK",

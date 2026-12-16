@@ -59,6 +59,11 @@ export const de: Dictionary = {
         description:
           "Unabhängige Zusammenarbeit in der offensiven IT-Sicherheit für MSPs, IT-Dienstleister, Softwarehäuser, Kanzleien und Datenschutzberater. Technische Ergänzung ohne Ersatz Ihres IT-Partners.",
       },
+      sceglierePenetrationTester: {
+        title: "Wie Unternehmen einen geeigneten Penetrationstester auswählen | Matteo Di Liberto",
+        description:
+          "Praxisleitfaden zur Auswahl eines Penetrationstesters: Fachkompetenz, Methodik, Unabhängigkeit, Scope, Freigaben, Berichtsqualität und ein 12-Punkte-Auswahl-Framework.",
+      },
     },
   },
   jsonLd: {
@@ -193,6 +198,7 @@ export const de: Dictionary = {
     bookingLabel: "Termin",
     penetrationTestingLabel: "Penetrationstests",
     vulnerabilityAssessmentLabel: "Schwachstellenanalyse",
+    selectionGuideLabel: "Penetrationstester auswählen",
   },
   perChi: {
     headingLine1: "RISIKEN ACHTEN NICHT",

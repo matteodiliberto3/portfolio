@@ -2780,8 +2780,10 @@ html[data-intro-hold] .portrait-mask img {
   padding: 14px 24px;
   font-family: var(--font-antonio), Impact, "Arial Narrow", sans-serif;
   font-size: 1.25rem;
-  line-height: 1;
+  line-height: 1.1;
   letter-spacing: 0.02em;
+  max-width: 100%;
+  white-space: normal;
 }
 
 .cyber-ghost-white {
@@ -3285,5 +3287,51 @@ html[data-intro-hold] .portrait-mask img {
 
   .cyber-scrollbar:not([data-has-base="true"]) .cyber-scrollbar-thumb {
     transition: background-color 180ms ease;
+  }
+}
+
+/* ---------- print stylesheet (editorial guides & printable frameworks) ---------- */
+@media print {
+  .cyber-topbar,
+  .cyber-scrollbar,
+  .cyber-no-print {
+    display: none !important;
+  }
+
+  .cyber-guide-page,
+  .cyber-guide-page section,
+  .cyber-guide-page article,
+  .cyber-guide-page aside,
+  .cyber-guide-page table,
+  .cyber-guide-page thead tr,
+  .cyber-guide-page tbody tr,
+  .cyber-guide-page .cyber-printable-block {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #cccccc !important;
+  }
+
+  .cyber-guide-page h1,
+  .cyber-guide-page h2,
+  .cyber-guide-page h3,
+  .cyber-guide-page h4,
+  .cyber-guide-page p,
+  .cyber-guide-page li,
+  .cyber-guide-page th,
+  .cyber-guide-page td,
+  .cyber-guide-page dt,
+  .cyber-guide-page dd,
+  .cyber-guide-page a {
+    color: #111111 !important;
+  }
+
+  .cyber-guide-page table {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .cyber-print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

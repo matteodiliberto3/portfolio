@@ -96,15 +96,17 @@ export function buildPageMetadata(route: RouteKey, locale: Locale): Metadata {
   const pageMeta = t.metadata.pages[route];
   const ogDescription =
     route === "perChi" ? t.metadata.pages.perChi.ogDescription : pageMeta.description;
-  const ogTitle =
-    route === "home" ? pageMeta.title : `${pageMeta.title} — ${ENTITY.name}`;
+  const useAbsoluteTitle = route === "home" || route === "sceglierePenetrationTester";
+  const ogTitle = useAbsoluteTitle
+    ? pageMeta.title
+    : `${pageMeta.title} — ${ENTITY.name}`;
 
   return {
-    title: route === "home" ? { absolute: pageMeta.title } : pageMeta.title,
+    title: useAbsoluteTitle ? { absolute: pageMeta.title } : pageMeta.title,
     description: pageMeta.description,
     alternates,
     openGraph: {
-      type: "website",
+      type: route === "sceglierePenetrationTester" ? "article" : "website",
       locale: OG_LOCALE[locale],
       alternateLocale: alternateOgLocales,
       siteName: ENTITY.name,
@@ -269,6 +271,36 @@ export function serviceDetailJsonLd(
       "@type": "BusinessAudience",
       audienceType: audienceTypes.join(", "),
     },
+  };
+}
+
+export function articleJsonLd(params: {
+  route: RouteKey;
+  locale: Locale;
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+  citations: readonly string[];
+}) {
+  const url = getAbsoluteLocalizedUrl(params.route, params.locale);
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    url,
+    inLanguage: INTL_LOCALE[params.locale],
+    headline: params.headline,
+    description: params.description,
+    datePublished: params.datePublished,
+    dateModified: params.dateModified,
+    author: { "@id": `${siteUrl}/#person` },
+    publisher: { "@id": `${siteUrl}/#person` },
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    citation: [...params.citations],
   };
 }
 

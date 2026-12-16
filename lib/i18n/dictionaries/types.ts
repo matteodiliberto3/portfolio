@@ -36,6 +36,7 @@ export interface Dictionary {
       penetrationTesting: { title: string; description: string };
       vulnerabilityAssessment: { title: string; description: string };
       collaborazioni: { title: string; description: string };
+      sceglierePenetrationTester: { title: string; description: string };
     };
   };
   jsonLd: {
@@ -105,6 +106,7 @@ export interface Dictionary {
     bookingLabel: string;
     penetrationTestingLabel: string;
     vulnerabilityAssessmentLabel: string;
+    selectionGuideLabel: string;
   };
   perChi: {
     headingLine1: string;

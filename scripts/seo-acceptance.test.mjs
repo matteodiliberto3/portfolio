@@ -56,6 +56,11 @@ const ROUTE_MATRIX = {
     en: "/en/partnerships",
     de: "/de/partnerschaften",
   },
+  sceglierePenetrationTester: {
+    it: "/guide/come-scegliere-penetration-tester",
+    en: "/en/guides/how-to-choose-a-penetration-tester",
+    de: "/de/ratgeber/penetrationstester-auswaehlen",
+  },
 };
 
 const P1_ROUTE_KEYS = [
@@ -63,6 +68,29 @@ const P1_ROUTE_KEYS = [
   "penetrationTesting",
   "vulnerabilityAssessment",
   "collaborazioni",
+];
+
+const GUIDE_ROUTE_KEYS = ["sceglierePenetrationTester"];
+
+const CR001_EXPECTED_CITATIONS = [
+  "https://csrc.nist.gov/pubs/sp/800/115/final",
+  "https://owasp.org/projects/web-security-testing-guide",
+  "https://wstg.owasp.org/v4.2/3-The_OWASP_Testing_Framework/1-Penetration_Testing_Methodologies/",
+  "https://www.crest-approved.org/services/penetration-testing/",
+];
+
+const FORBIDDEN_ECONOMIC_PATTERNS_CR001 = [
+  /€/,
+  /\bEUR\b/i,
+  /\bpriceRange\b/i,
+  /\bPriceSpecification\b/i,
+  /tariff[ae]\s+giornalier[ae]/i,
+  /fasci[ae]\s+di\s+prezzo/i,
+  /listino\s+prezzi/i,
+  /calcolatore\s+(?:di\s+)?(?:costi|prezzi|preventivo)/i,
+  /costo-penetration-test/i,
+  /penetration-testing-cost/i,
+  /penetrationstest-kosten/i,
 ];
 
 const LOCALES = ["it", "en", "de"];
@@ -256,7 +284,7 @@ after(() => {
   }
 });
 
-test("All 24 public routes return HTTP 200 without redirects and correct <html lang>", async () => {
+test("All 27 public routes return HTTP 200 without redirects and correct <html lang>", async () => {
   for (const entry of ALL_PUBLIC_ROUTES) {
     const res = await fetch(`${baseUrl}${entry.path}`, {
       headers: reqHeaders(),
@@ -505,6 +533,8 @@ test("Heading hierarchy is valid across all public routes", async () => {
       assert.equal(h2s.length, 3, `Expected 3 H2 segment headings on ${entry.path}`);
     } else if (P1_ROUTE_KEYS.includes(entry.routeKey)) {
       assert.ok(h2s.length >= 5, `Expected >=5 H2 headings on P1 commercial page ${entry.path}, got ${h2s.length}`);
+    } else if (GUIDE_ROUTE_KEYS.includes(entry.routeKey)) {
+      assert.ok(h2s.length >= 11, `Expected >=11 H2 headings on guide page ${entry.path}, got ${h2s.length}`);
     }
   }
 });
@@ -519,13 +549,20 @@ test("JSON-LD validity, stable @id anchors, Entity SEO consistency, and zero out
     }
 
     const blocks = getJsonLdBlocks(html);
-    const expectedBlocks = P1_ROUTE_KEYS.includes(entry.routeKey) ? 2 : 1;
+    const expectedBlocks =
+      P1_ROUTE_KEYS.includes(entry.routeKey) || GUIDE_ROUTE_KEYS.includes(entry.routeKey) ? 2 : 1;
     assert.equal(
       blocks.length,
       expectedBlocks,
       `Expected ${expectedBlocks} JSON-LD script block(s) on ${entry.path}, got ${blocks.length}`,
     );
     const allNodes = blocks.flatMap((b) => (Array.isArray(b["@graph"]) ? b["@graph"] : [b]));
+    const rawJsonLd = JSON.stringify(blocks);
+    assert.equal(
+      /"priceRange"|"PriceSpecification"|"price"\s*:/i.test(rawJsonLd),
+      false,
+      `Economic JSON-LD markup is forbidden on ${entry.path}`,
+    );
     const person = allNodes.find((n) => n["@type"] === "Person");
     const website = allNodes.find((n) => n["@type"] === "WebSite");
     const service = allNodes.find((n) => n["@type"] === "ProfessionalService");
@@ -548,6 +585,26 @@ test("JSON-LD validity, stable @id anchors, Entity SEO consistency, and zero out
       assert.ok(detailService, `Missing Service JSON-LD on ${entry.path}`);
       assert.equal(detailService.provider?.["@id"], `${CANONICAL_ORIGIN}/#person`);
       assert.ok(breadcrumb, `Missing BreadcrumbList JSON-LD on ${entry.path}`);
+    } else if (entry.routeKey === "sceglierePenetrationTester") {
+      const article = allNodes.find((n) => n["@type"] === "Article");
+      const breadcrumb = allNodes.find((n) => n["@type"] === "BreadcrumbList");
+      assert.ok(article, `Missing Article JSON-LD on ${entry.path}`);
+      assert.equal(article.author?.["@id"], `${CANONICAL_ORIGIN}/#person`);
+      assert.equal(article.publisher?.["@id"], `${CANONICAL_ORIGIN}/#person`);
+      assert.equal(article.datePublished, "2026-12-16");
+      assert.equal(article.dateModified, "2026-12-16");
+      assert.ok(
+        Array.isArray(article.citation) &&
+          CR001_EXPECTED_CITATIONS.every((u) => article.citation.includes(u)),
+        `Article.citation missing verified methodological URLs on ${entry.path}`,
+      );
+      assert.ok(breadcrumb, `Missing BreadcrumbList JSON-LD on ${entry.path}`);
+      const pageBlockRaw = JSON.stringify(blocks[1]);
+      assert.equal(
+        /"Offer"|"PriceSpecification"|"priceRange"/i.test(pageBlockRaw),
+        false,
+        `Guide page JSON-LD MUST NOT emit Offer/PriceSpecification on ${entry.path}`,
+      );
     }
     assert.equal(person["@id"], `${CANONICAL_ORIGIN}/#person`);
     assert.equal(website["@id"], `${CANONICAL_ORIGIN}/#website`);
@@ -683,7 +740,77 @@ test("P1 commercial pages render full SSR content and semantic internal cross-li
   }
 });
 
-test("sitemap.xml includes all 24 canonical URLs with reciprocal hreflang and excludes noindex/redirect URLs", async () => {
+test("CR-001 Selection Guide renders SSR content, 12-criterion framework, verified sources, internal links, and zero economic data", async () => {
+  for (const locale of LOCALES) {
+    const guidePath = ROUTE_MATRIX.sceglierePenetrationTester[locale];
+    const res = await fetch(`${baseUrl}${guidePath}`, { headers: reqHeaders() });
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    const visibleHtml = stripScriptsAndStyles(html);
+
+    // Article OpenGraph type
+    assert.equal(
+      getMetaContent(html, "og:type", "property"),
+      "article",
+      `Expected og:type="article" on ${guidePath}`,
+    );
+
+    // Verified official methodological citations visible in SSR HTML
+    for (const url of CR001_EXPECTED_CITATIONS) {
+      assert.ok(
+        visibleHtml.includes(url),
+        `Missing verified source URL ${url} in visible SSR HTML on ${guidePath}`,
+      );
+    }
+
+    // Printable 12-criterion Selection Framework present in SSR HTML without JS
+    assert.ok(visibleHtml.includes("id=\"selection-framework\""), `Missing #selection-framework on ${guidePath}`);
+    for (const num of ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]) {
+      assert.ok(
+        visibleHtml.includes(`>${num}</span>`),
+        `Missing Selection Framework criterion ${num} in SSR HTML on ${guidePath}`,
+      );
+    }
+    assert.ok(visibleHtml.includes("☐"), `Missing printable checkboxes in Selection Framework on ${guidePath}`);
+
+    // Required internal links from CR-001 to all 6 target pages
+    for (const targetKey of [
+      "chiSono",
+      "metodologia",
+      "penetrationTesting",
+      "vulnerabilityAssessment",
+      "collaborazioni",
+      "prenota",
+    ]) {
+      const targetPath = ROUTE_MATRIX[targetKey][locale];
+      assert.ok(
+        visibleHtml.includes(`href="${targetPath}"`),
+        `${guidePath} must link internally to ${targetPath}`,
+      );
+    }
+
+    // Back-link from Penetration Testing page to CR-001
+    const ptPath = ROUTE_MATRIX.penetrationTesting[locale];
+    const ptVisible = stripScriptsAndStyles(
+      await (await fetch(`${baseUrl}${ptPath}`, { headers: reqHeaders() })).text(),
+    );
+    assert.ok(
+      ptVisible.includes(`href="${guidePath}"`),
+      `${ptPath} must link to selection guide ${guidePath}`,
+    );
+
+    // Permanent zero-economic-information guardrail
+    for (const pattern of FORBIDDEN_ECONOMIC_PATTERNS_CR001) {
+      assert.equal(
+        pattern.test(html),
+        false,
+        `Forbidden economic pattern ${pattern} matched on ${guidePath}`,
+      );
+    }
+  }
+});
+
+test("sitemap.xml includes all 27 canonical URLs with reciprocal hreflang and excludes noindex/redirect/pricing URLs", async () => {
   const res = await fetch(`${baseUrl}/sitemap.xml`, { headers: reqHeaders() });
   assert.equal(res.status, 200);
   assert.ok((res.headers.get("content-type") ?? "").includes("xml"));
@@ -696,7 +823,14 @@ test("sitemap.xml includes all 24 canonical URLs with reciprocal hreflang and ex
     assert.ok(locs.includes(entry.canonicalUrl), `Missing ${entry.canonicalUrl} in sitemap.xml`);
   }
 
-  for (const excluded of ["/note", "/cybersecurity", "/laboratorio"]) {
+  for (const excluded of [
+    "/note",
+    "/cybersecurity",
+    "/laboratorio",
+    "costo-penetration-test",
+    "penetration-testing-cost",
+    "penetrationstest-kosten",
+  ]) {
     assert.equal(xml.includes(excluded), false, `Sitemap must not include ${excluded}`);
   }
 
@@ -724,7 +858,7 @@ test("robots.txt enforces environment-appropriate policy (disallow on preview, a
   }
 });
 
-test("llms.txt is valid, synchronized with Entity SSOT, and lists all 24 canonical URLs", async () => {
+test("llms.txt is valid, synchronized with Entity SSOT, lists all 27 canonical URLs, and exposes zero pricing", async () => {
   const res = await fetch(`${baseUrl}/llms.txt`, { headers: reqHeaders() });
   assert.equal(res.status, 200);
   assert.ok((res.headers.get("content-type") ?? "").includes("text/plain"));
@@ -743,6 +877,9 @@ test("llms.txt is valid, synchronized with Entity SSOT, and lists all 24 canonic
   }
   for (const pattern of FORBIDDEN_TITLE_PATTERNS) {
     assert.equal(pattern.test(txt), false, `Outdated title ${pattern} found in llms.txt`);
+  }
+  for (const pattern of FORBIDDEN_ECONOMIC_PATTERNS_CR001) {
+    assert.equal(pattern.test(txt), false, `Forbidden economic pattern ${pattern} found in llms.txt`);
   }
 });
 

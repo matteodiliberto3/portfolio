@@ -433,16 +433,18 @@ export function ComparisonMatrix({
 }
 
 export function FaqSection({
+  id,
   indexLabel,
   title,
   faqs,
 }: {
+  id?: string;
   indexLabel?: string;
   title: string;
   faqs: readonly FaqEntry[];
 }) {
   return (
-    <CommercialSection indexLabel={indexLabel} title={title}>
+    <CommercialSection id={id} indexLabel={indexLabel} title={title}>
       <div
         style={{
           display: "grid",
@@ -493,6 +495,7 @@ export function FaqSection({
 }
 
 export function CommercialClosingBand({
+  id,
   locale,
   title,
   body,
@@ -500,6 +503,7 @@ export function CommercialClosingBand({
   directCallLabel,
   relatedLinks,
 }: {
+  id?: string;
   locale: Locale;
   title: string;
   body: string;
@@ -509,6 +513,7 @@ export function CommercialClosingBand({
 }) {
   return (
     <section
+      id={id}
       style={{
         background: PALETTE.ink,
         color: PALETTE.bg,

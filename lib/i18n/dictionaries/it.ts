@@ -59,6 +59,11 @@ export const it: Dictionary = {
         description:
           "Collaborazioni indipendenti in cybersecurity offensiva per MSP, fornitori IT, software house, studi legali e consulenti GDPR. Affiancamento tecnico su penetration testing e vulnerability assessment senza sostituire il fornitore IT.",
       },
+      sceglierePenetrationTester: {
+        title: "Come scegliere un penetration tester per la propria azienda | Matteo Di Liberto",
+        description:
+          "Guida pratica alla selezione di un penetration tester: competenze tecniche, metodologia, indipendenza, perimetro, autorizzazioni, qualità del report e Selection Framework in 12 criteri.",
+      },
     },
   },
   jsonLd: {
@@ -193,6 +198,7 @@ export const it: Dictionary = {
     bookingLabel: "Prenota",
     penetrationTestingLabel: "Penetration Testing",
     vulnerabilityAssessmentLabel: "Vulnerability Assessment",
+    selectionGuideLabel: "Come scegliere un penetration tester",
   },
   perChi: {
     headingLine1: "IL RISCHIO NON GUARDA",

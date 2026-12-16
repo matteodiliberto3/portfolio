@@ -4,6 +4,7 @@ import { AboutView } from "@/components/cyber/about-view";
 import { MethodologyView } from "@/components/cyber/methodology-view";
 import { PartnershipsView } from "@/components/cyber/partnerships-view";
 import { PenetrationTestingView } from "@/components/cyber/penetration-testing-view";
+import { PentestSelectionGuideView } from "@/components/cyber/pentest-selection-guide-view";
 import { SiteHeader } from "@/components/cyber/site-header";
 import { TargetContextsView } from "@/components/cyber/target-contexts-view";
 import { VulnerabilityAssessmentView } from "@/components/cyber/vulnerability-assessment-view";
@@ -12,6 +13,13 @@ import { LaraconCybersecSite } from "@/components/laboratorio/laracon-cybersec-s
 import { getAbsoluteLocalizedUrl, getDictionary, type Locale } from "@/lib/i18n";
 import { getCommercialCopy } from "@/lib/i18n/commercial";
 import {
+  CR001_ALL_CITATIONS,
+  CR001_MODIFIED_DATE,
+  CR001_PUBLISHED_DATE,
+  getPentestSelectionGuideCopy,
+} from "@/lib/i18n/guides/pentest-selection";
+import {
+  articleJsonLd,
   breadcrumbJsonLd,
   graphJsonLd,
   profilePageJsonLd,
@@ -234,6 +242,50 @@ export function PartnershipsRoutePage({ locale }: { locale: Locale }) {
       />
       <SiteHeader active="collaborazioni" />
       <PartnershipsView locale={locale} />
+    </main>
+  );
+}
+
+export function PentestSelectionGuideRoutePage({ locale }: { locale: Locale }) {
+  const commercial = getCommercialCopy(locale);
+  const guide = getPentestSelectionGuideCopy(locale);
+  const t = getDictionary(locale);
+
+  return (
+    <main
+      id="top"
+      style={{
+        minHeight: "100vh",
+        background: "#010101",
+        color: "#C8C7C9",
+        fontFamily: "var(--font-geist-mono), monospace",
+      }}
+    >
+      <JsonLd
+        data={graphJsonLd([
+          articleJsonLd({
+            route: "sceglierePenetrationTester",
+            locale,
+            headline: guide.h1,
+            description: t.metadata.pages.sceglierePenetrationTester.description,
+            datePublished: CR001_PUBLISHED_DATE,
+            dateModified: CR001_MODIFIED_DATE,
+            citations: CR001_ALL_CITATIONS,
+          }),
+          breadcrumbJsonLd([
+            {
+              name: commercial.common.homeBreadcrumb,
+              url: getAbsoluteLocalizedUrl("home", locale),
+            },
+            {
+              name: guide.breadcrumb,
+              url: getAbsoluteLocalizedUrl("sceglierePenetrationTester", locale),
+            },
+          ]),
+        ])}
+      />
+      <SiteHeader active="servizi" />
+      <PentestSelectionGuideView locale={locale} />
     </main>
   );
 }

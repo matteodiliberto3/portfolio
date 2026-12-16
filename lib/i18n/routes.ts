@@ -9,7 +9,8 @@ export type RouteKey =
   | "chiSono"
   | "penetrationTesting"
   | "vulnerabilityAssessment"
-  | "collaborazioni";
+  | "collaborazioni"
+  | "sceglierePenetrationTester";
 
 export const PUBLIC_ROUTE_KEYS: readonly RouteKey[] = [
   "home",
@@ -20,6 +21,7 @@ export const PUBLIC_ROUTE_KEYS: readonly RouteKey[] = [
   "penetrationTesting",
   "vulnerabilityAssessment",
   "collaborazioni",
+  "sceglierePenetrationTester",
 ];
 
 /**
@@ -67,6 +69,11 @@ export const ROUTE_PATHS: Record<RouteKey, Record<Locale, string>> = {
     en: "/en/partnerships",
     de: "/de/partnerschaften",
   },
+  sceglierePenetrationTester: {
+    it: "/guide/come-scegliere-penetration-tester",
+    en: "/en/guides/how-to-choose-a-penetration-tester",
+    de: "/de/ratgeber/penetrationstester-auswaehlen",
+  },
 };
 
 export const ROUTE_SITEMAP_META: Record<
@@ -80,6 +87,7 @@ export const ROUTE_SITEMAP_META: Record<
   penetrationTesting: { changeFrequency: "monthly", priority: 0.9 },
   vulnerabilityAssessment: { changeFrequency: "monthly", priority: 0.9 },
   collaborazioni: { changeFrequency: "monthly", priority: 0.9 },
+  sceglierePenetrationTester: { changeFrequency: "monthly", priority: 0.9 },
   prenota: { changeFrequency: "monthly", priority: 0.8 },
 };
 

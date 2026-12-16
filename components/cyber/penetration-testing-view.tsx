@@ -10,11 +10,12 @@ import {
 } from "@/components/cyber/commercial-primitives";
 import { SiteFooter } from "@/components/cyber/site-footer";
 import { DISPLAY_FONT, MONO_FONT, PALETTE, SANS_FONT } from "@/components/cyber/tokens";
-import { getLocalizedPath, type Locale } from "@/lib/i18n";
+import { getDictionary, getLocalizedPath, type Locale } from "@/lib/i18n";
 import { getCommercialCopy } from "@/lib/i18n/commercial";
 
 export function PenetrationTestingView({ locale }: { locale: Locale }) {
   const copy = getCommercialCopy(locale);
+  const t = getDictionary(locale);
   const c = copy.penetrationTesting;
 
   return (
@@ -397,6 +398,16 @@ export function PenetrationTestingView({ locale }: { locale: Locale }) {
             </ul>
           </div>
         </div>
+
+        <div>
+          <Link
+            href={getLocalizedPath("sceglierePenetrationTester", locale)}
+            className="cyber-home-deep-link"
+          >
+            {t.footer.selectionGuideLabel}
+            <ArrowIcon direction="right" />
+          </Link>
+        </div>
       </CommercialSection>
 
       {/* 07 — Confronto VA vs PT */}
@@ -430,6 +441,7 @@ export function PenetrationTestingView({ locale }: { locale: Locale }) {
         directCallLabel={copy.common.directCallCta}
         relatedLinks={[
           { label: copy.common.exploreVaCta, route: "vulnerabilityAssessment" },
+          { label: t.footer.selectionGuideLabel, route: "sceglierePenetrationTester" },
           { label: copy.common.explorePartnershipsCta, route: "collaborazioni" },
           { label: copy.common.exploreAboutCta, route: "chiSono" },
         ]}

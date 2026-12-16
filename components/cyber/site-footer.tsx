@@ -86,6 +86,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           >
             {t.header.nav.collaborazioni}
           </Link>
+          <Link
+            href={getLocalizedPath("sceglierePenetrationTester", locale)}
+            style={{ color: PALETTE.ink, textDecoration: "none" }}
+          >
+            {t.footer.selectionGuideLabel}
+          </Link>
         </nav>
 
         {/* Core Pages */}
