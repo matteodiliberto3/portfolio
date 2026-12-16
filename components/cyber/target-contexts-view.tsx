@@ -24,10 +24,8 @@ import {
   PixelDitherCanvas,
   SANS_FONT,
 } from "@/components/cyber/dither-primitives";
-import { SiteFooter } from "@/components/cyber/site-footer";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { getLocalizedPath } from "@/lib/i18n";
-import { getCommercialCopy } from "@/lib/i18n/commercial";
 
 function isBuyerSegmentKey(value: string): value is BuyerSegmentKey {
   return (BUYER_SEGMENT_KEYS as readonly string[]).includes(value);
@@ -220,7 +218,6 @@ function SegmentSchemaPanel({
 
 export function TargetContextsView() {
   const { locale, t } = useI18n();
-  const commercial = getCommercialCopy(locale);
   const segments = useMemo(() => buildBuyerSegments(t.segments), [t.segments]);
   const [activeKey, setActiveKey] = useState<BuyerSegmentKey | null>(null);
   const [revealedKey, setRevealedKey] = useState<BuyerSegmentKey | null>(null);
@@ -662,16 +659,7 @@ export function TargetContextsView() {
                     </p>
                   </div>
 
-                  <div
-                    className="cyber-reveal-cta"
-                    style={{
-                      marginTop: "28px",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "flex-start",
-                      gap: "14px",
-                    }}
-                  >
+                  <div className="cyber-reveal-cta" style={{ marginTop: "28px" }}>
                     <Link
                       href={getLocalizedPath("prenota", locale)}
                       className={`cyber-segment-btn ${segment.buttonClass}`}
@@ -679,63 +667,6 @@ export function TargetContextsView() {
                       {segment.cta}
                       <ArrowIcon direction="right" variant="display" />
                     </Link>
-
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        alignItems: "center",
-                        gap: "8px 16px",
-                        fontFamily: MONO_FONT,
-                        fontSize: "12px",
-                        color: PALETTE.muted,
-                      }}
-                    >
-                      <span>{commercial.crossLinks.perChiServiceHint[key]}</span>
-                      {key === "pmi" ? (
-                        <>
-                          <Link
-                            href={getLocalizedPath("vulnerabilityAssessment", locale)}
-                            className="cyber-home-deep-link"
-                          >
-                            {commercial.vulnerabilityAssessment.h1}
-                            <ArrowIcon direction="right" />
-                          </Link>
-                          <Link
-                            href={getLocalizedPath("penetrationTesting", locale)}
-                            className="cyber-home-deep-link"
-                          >
-                            {commercial.penetrationTesting.h1}
-                            <ArrowIcon direction="right" />
-                          </Link>
-                        </>
-                      ) : key === "startup" ? (
-                        <Link
-                          href={getLocalizedPath("penetrationTesting", locale)}
-                          className="cyber-home-deep-link"
-                        >
-                          {commercial.penetrationTesting.h1}
-                          <ArrowIcon direction="right" />
-                        </Link>
-                      ) : (
-                        <>
-                          <Link
-                            href={getLocalizedPath("penetrationTesting", locale)}
-                            className="cyber-home-deep-link"
-                          >
-                            {commercial.penetrationTesting.h1}
-                            <ArrowIcon direction="right" />
-                          </Link>
-                          <Link
-                            href={getLocalizedPath("collaborazioni", locale)}
-                            className="cyber-home-deep-link"
-                          >
-                            {commercial.collaborazioni.breadcrumb}
-                            <ArrowIcon direction="right" />
-                          </Link>
-                        </>
-                      )}
-                    </div>
                   </div>
                 </div>
 
@@ -792,7 +723,6 @@ export function TargetContextsView() {
           </Link>
         </div>
       </footer>
-      <SiteFooter locale={locale} />
     </div>
   );
 }

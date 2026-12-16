@@ -17,10 +17,9 @@ import {
   ScannerVsManualComparison,
   type DitherSceneKind,
 } from "@/components/cyber/dither-primitives";
-import { SiteFooter } from "@/components/cyber/site-footer";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { ENTITY, getLocalizedEntity } from "@/lib/entity";
 import { getLocalizedPath } from "@/lib/i18n";
-import { getCommercialCopy } from "@/lib/i18n/commercial";
 
 export { PixelDitherCanvas, ScannerVsManualComparison, type DitherSceneKind };
 
@@ -288,7 +287,7 @@ const DIFF_BANDS: Array<{
  * ========================================================================== */
 export function LaraconCybersecSite() {
   const { locale, t } = useI18n();
-  const commercial = getCommercialCopy(locale);
+  const entity = getLocalizedEntity(locale);
   const [replayNonce, setReplayNonce] = useState(0);
   const [activeBuyer, setActiveBuyer] = useState<BuyerSegmentKey>("pmi");
 
@@ -853,75 +852,6 @@ export function LaraconCybersecSite() {
               );
             })}
           </div>
-
-          {/* Collegamenti rapidi ai servizi e alle collaborazioni */}
-          <div
-            style={{
-              borderTop: `1px solid ${PALETTE.border}`,
-              paddingTop: "24px",
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "16px 28px",
-            }}
-          >
-            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <span
-                style={{
-                  fontFamily: MONO_FONT,
-                  fontSize: "11px",
-                  letterSpacing: "0.1em",
-                  color: PALETTE.dim,
-                }}
-              >
-                {commercial.crossLinks.homeServicesEyebrow}
-              </span>
-              <span
-                style={{
-                  fontFamily: DISPLAY_FONT,
-                  fontSize: "1.35rem",
-                  letterSpacing: "-0.01em",
-                  color: PALETTE.inkStrong,
-                }}
-              >
-                {commercial.crossLinks.homeServicesTitle}
-              </span>
-            </div>
-            <nav
-              aria-label={commercial.crossLinks.homeServicesEyebrow}
-              style={{ display: "flex", flexWrap: "wrap", gap: "12px 24px" }}
-            >
-              <Link
-                href={getLocalizedPath("penetrationTesting", locale)}
-                className="cyber-home-deep-link"
-              >
-                {commercial.crossLinks.homeServicesLinks.pt}
-                <ArrowIcon direction="right" />
-              </Link>
-              <Link
-                href={getLocalizedPath("vulnerabilityAssessment", locale)}
-                className="cyber-home-deep-link"
-              >
-                {commercial.crossLinks.homeServicesLinks.va}
-                <ArrowIcon direction="right" />
-              </Link>
-              <Link
-                href={getLocalizedPath("collaborazioni", locale)}
-                className="cyber-home-deep-link"
-              >
-                {commercial.crossLinks.homeServicesLinks.collaborazioni}
-                <ArrowIcon direction="right" />
-              </Link>
-              <Link
-                href={getLocalizedPath("chiSono", locale)}
-                className="cyber-home-deep-link"
-              >
-                {commercial.crossLinks.homeServicesLinks.chiSono}
-                <ArrowIcon direction="right" />
-              </Link>
-            </nav>
-          </div>
         </div>
       </section>
 
@@ -1065,7 +995,106 @@ export function LaraconCybersecSite() {
         </div>
       </section>
 
-      <SiteFooter locale={locale} />
+      {/* =====================================================================
+       * FOOTER — IDENTITÀ PROFESSIONALE VISIBILE, TERRITORIO E PROFILI
+       * =================================================================== */}
+      <footer
+        aria-label={t.footer.ariaLabel}
+        style={{
+          background: PALETTE.bg,
+          color: PALETTE.inkSecondary,
+          borderTop: `1px solid ${PALETTE.border}`,
+          padding: "clamp(28px, 4vw, 44px) clamp(20px, 4vw, 48px)",
+          fontFamily: MONO_FONT,
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1280px",
+            width: "100%",
+            margin: "0 auto",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "flex-start",
+            justifyContent: "space-between",
+            gap: "24px 40px",
+          }}
+        >
+          <div style={{ display: "flex", flexDirection: "column", gap: "6px", maxWidth: "56ch" }}>
+            <div
+              style={{
+                fontSize: "13px",
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                color: PALETTE.inkStrong,
+              }}
+            >
+              {ENTITY.name}
+            </div>
+            <div style={{ fontSize: "12.5px", lineHeight: 1.5, color: PALETTE.ink }}>
+              {entity.role}
+            </div>
+            <div style={{ fontSize: "12px", lineHeight: 1.5, color: PALETTE.muted }}>
+              {entity.tagline}
+            </div>
+            <div style={{ fontSize: "11.5px", lineHeight: 1.5, color: PALETTE.dim }}>
+              {entity.areaServedLabel}
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "24px 40px",
+              fontSize: "12px",
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+            }}
+          >
+            <nav aria-label={t.footer.navLabel} style={{ display: "flex", flexWrap: "wrap", gap: "12px 20px" }}>
+              <Link
+                href={getLocalizedPath("perChi", locale)}
+                style={{ color: PALETTE.ink, textDecoration: "none" }}
+              >
+                {t.header.nav.perChi}
+              </Link>
+              <Link
+                href={getLocalizedPath("metodologia", locale)}
+                style={{ color: PALETTE.ink, textDecoration: "none" }}
+              >
+                {t.header.nav.metodologia}
+              </Link>
+              <Link
+                href={getLocalizedPath("prenota", locale)}
+                style={{ color: PALETTE.ink, textDecoration: "none" }}
+              >
+                {t.footer.bookingLabel}
+              </Link>
+            </nav>
+
+            <nav aria-label={t.footer.profilesLabel} style={{ display: "flex", flexWrap: "wrap", gap: "12px 20px" }}>
+              <a
+                href={ENTITY.profiles.linkedin}
+                target="_blank"
+                rel="me noopener noreferrer"
+                style={{ color: PALETTE.inkStrong, textDecoration: "none" }}
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href={ENTITY.profiles.github}
+                target="_blank"
+                rel="me noopener noreferrer"
+                style={{ color: PALETTE.inkStrong, textDecoration: "none" }}
+              >
+                GitHub ↗
+              </a>
+            </nav>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

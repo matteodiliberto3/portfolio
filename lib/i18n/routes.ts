@@ -1,25 +1,13 @@
 import { ENTITY } from "@/lib/entity";
 import { LOCALES, type Locale } from "@/lib/i18n/config";
 
-export type RouteKey =
-  | "home"
-  | "perChi"
-  | "metodologia"
-  | "prenota"
-  | "chiSono"
-  | "penetrationTesting"
-  | "vulnerabilityAssessment"
-  | "collaborazioni";
+export type RouteKey = "home" | "perChi" | "metodologia" | "prenota";
 
 export const PUBLIC_ROUTE_KEYS: readonly RouteKey[] = [
   "home",
   "perChi",
   "metodologia",
   "prenota",
-  "chiSono",
-  "penetrationTesting",
-  "vulnerabilityAssessment",
-  "collaborazioni",
 ];
 
 /**
@@ -47,26 +35,6 @@ export const ROUTE_PATHS: Record<RouteKey, Record<Locale, string>> = {
     en: "/en/book",
     de: "/de/termin",
   },
-  chiSono: {
-    it: "/chi-sono",
-    en: "/en/about",
-    de: "/de/ueber-mich",
-  },
-  penetrationTesting: {
-    it: "/servizi/penetration-testing",
-    en: "/en/services/penetration-testing",
-    de: "/de/leistungen/penetrationstests",
-  },
-  vulnerabilityAssessment: {
-    it: "/servizi/vulnerability-assessment",
-    en: "/en/services/vulnerability-assessment",
-    de: "/de/leistungen/schwachstellenanalyse",
-  },
-  collaborazioni: {
-    it: "/collaborazioni",
-    en: "/en/partnerships",
-    de: "/de/partnerschaften",
-  },
 };
 
 export const ROUTE_SITEMAP_META: Record<
@@ -76,10 +44,6 @@ export const ROUTE_SITEMAP_META: Record<
   home: { changeFrequency: "monthly", priority: 1 },
   perChi: { changeFrequency: "monthly", priority: 0.9 },
   metodologia: { changeFrequency: "monthly", priority: 0.9 },
-  chiSono: { changeFrequency: "monthly", priority: 0.9 },
-  penetrationTesting: { changeFrequency: "monthly", priority: 0.9 },
-  vulnerabilityAssessment: { changeFrequency: "monthly", priority: 0.9 },
-  collaborazioni: { changeFrequency: "monthly", priority: 0.9 },
   prenota: { changeFrequency: "monthly", priority: 0.8 },
 };
 

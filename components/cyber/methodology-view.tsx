@@ -11,10 +11,8 @@ import {
   PixelDissolveBadge,
   type DitherSceneKind,
 } from "@/components/cyber/dither-primitives";
-import { SiteFooter } from "@/components/cyber/site-footer";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { getLocalizedPath } from "@/lib/i18n";
-import { getCommercialCopy } from "@/lib/i18n/commercial";
 
 const RE_PILLARS: Array<{
   id: "deconstruct" | "exploit" | "remediate";
@@ -48,7 +46,6 @@ const RE_PILLARS: Array<{
 
 export function MethodologyView() {
   const { locale, t } = useI18n();
-  const commercial = getCommercialCopy(locale);
   const [cubeExploded, setCubeExploded] = useState(false);
   const [exploitActive, setExploitActive] = useState(false);
   const pillar0Ref = useRef<HTMLDivElement | null>(null);
@@ -316,47 +313,8 @@ export function MethodologyView() {
               </Link>
             </div>
           </div>
-
-          <div
-            style={{
-              paddingTop: "20px",
-              borderTop: `1px solid ${PALETTE.border}`,
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: "12px 24px",
-              fontFamily: MONO_FONT,
-              fontSize: "12px",
-              color: PALETTE.muted,
-            }}
-          >
-            <span>{commercial.crossLinks.methodologyServicesLabel}</span>
-            <Link
-              href={getLocalizedPath("penetrationTesting", locale)}
-              className="cyber-home-deep-link"
-            >
-              {commercial.penetrationTesting.h1}
-              <ArrowIcon direction="right" />
-            </Link>
-            <Link
-              href={getLocalizedPath("vulnerabilityAssessment", locale)}
-              className="cyber-home-deep-link"
-            >
-              {commercial.vulnerabilityAssessment.h1}
-              <ArrowIcon direction="right" />
-            </Link>
-            <Link
-              href={getLocalizedPath("collaborazioni", locale)}
-              className="cyber-home-deep-link"
-            >
-              {commercial.collaborazioni.breadcrumb}
-              <ArrowIcon direction="right" />
-            </Link>
-          </div>
         </div>
       </section>
-
-      <SiteFooter locale={locale} />
     </div>
   );
 }

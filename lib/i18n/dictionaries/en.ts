@@ -39,26 +39,6 @@ export const en: Dictionary = {
         description:
           "Thirty minutes on Google Meet with Matteo Di Liberto, Independent Offensive Security Consultant, to review your systems, concrete risks, and assessment scope.",
       },
-      chiSono: {
-        title: "About — Independent Offensive Security Consultant",
-        description:
-          "About Matteo Di Liberto: Independent Offensive Security Consultant focused on Ethical Hacking, Penetration Testing, and Vulnerability Assessment across Varese, Milan, Lombardy, Italy, and remotely.",
-      },
-      penetrationTesting: {
-        title: "Penetration Testing — Scoped Offensive Security Assessments",
-        description:
-          "Manual Penetration Testing following upfront technical scoping for SMEs, software houses, and organizations in Lombardy, Italy, and Europe. Context evaluation, manual testing, and remediation priorities.",
-      },
-      vulnerabilityAssessment: {
-        title: "Vulnerability Assessment — Exposure Mapping & Prioritization",
-        description:
-          "Structured Vulnerability Assessment within validated scopes for businesses and technical teams: upfront scoping, manual triage, and operational prioritization of security exposures.",
-      },
-      collaborazioni: {
-        title: "Partnerships — Independent Security Testing for MSPs, Software Houses & Advisors",
-        description:
-          "Independent offensive cybersecurity partnerships for MSPs, IT providers, software houses, law firms, and GDPR advisors. Technical security verification alongside your team without replacing your IT provider.",
-      },
     },
   },
   jsonLd: {
@@ -70,17 +50,17 @@ export const en: Dictionary = {
       {
         name: "Penetration Testing",
         description:
-          "Manual offensive security testing on scopes and modes evaluated upfront during scoping, targeting application flaws, access controls, and real exploitability.",
+          "Manual intrusion testing across web applications, APIs, and infrastructures targeting business-logic flaws, authentication bypasses, and real-world exploitability.",
       },
       {
         name: "Vulnerability Assessment",
         description:
-          "Systematic review within validated scopes of exposed surfaces, access controls, and configurations to identify, triage, and prioritize security weaknesses.",
+          "Systematic review of exposed attack surfaces, access controls, and configurations to identify and prioritize critical security weaknesses.",
       },
       {
         name: "Ethical Hacking & Security Assessment",
         description:
-          "Targeted offensive security assessments preceded by technical context evaluation, with deliverables defined in the agreed scope.",
+          "Targeted offensive security reviews across systems, applications, and development workflows (including secondary technical support on secure code review and DevSecOps) with actionable remediation guidance.",
       },
     ],
     faqs: [
@@ -118,8 +98,6 @@ export const en: Dictionary = {
       home: "Home",
       perChi: "Who it's for",
       metodologia: "Method",
-      collaborazioni: "Partnerships",
-      chiSono: "About",
     },
     cta: "BOOK AN INITIAL CALL",
   },
@@ -188,11 +166,8 @@ export const en: Dictionary = {
   footer: {
     ariaLabel: "Professional details and links",
     navLabel: "Pages",
-    servicesLabel: "Services",
     profilesLabel: "Verified profiles",
     bookingLabel: "Book a call",
-    penetrationTestingLabel: "Penetration Testing",
-    vulnerabilityAssessmentLabel: "Vulnerability Assessment",
   },
   perChi: {
     headingLine1: "RISK DOESN'T CHECK",

@@ -39,26 +39,6 @@ export const de: Dictionary = {
         description:
           "Dreißig Minuten über Google Meet mit Matteo Di Liberto, unabhängiger Berater für offensive IT-Sicherheit, zur Einordnung konkreter Risiken und Prüfschritte.",
       },
-      chiSono: {
-        title: "Über mich — Unabhängiger Berater für offensive IT-Sicherheit",
-        description:
-          "Über Matteo Di Liberto: unabhängiger Berater für offensive IT-Sicherheit mit Fokus auf Ethical Hacking, Penetrationstests und Schwachstellenanalysen in der Lombardei, Italien und remote.",
-      },
-      penetrationTesting: {
-        title: "Penetrationstests — Sicherheitsprüfungen auf vereinbartem Scope",
-        description:
-          "Manuelle Penetrationstests nach technischer Vorab-Bewertung (Scoping) für KMU, Softwarehäuser und Unternehmen. Kontextanalyse, manuelle Prüfung und Prioritäten für die Behebung.",
-      },
-      vulnerabilityAssessment: {
-        title: "Schwachstellenanalyse — Systematische Risikobewertung & Priorisierung",
-        description:
-          "Strukturierte Schwachstellenanalyse innerhalb validierter Scopes für Unternehmen: Vorab-Scoping, manuelle Bewertung und Priorisierung von Sicherheitslücken.",
-      },
-      collaborazioni: {
-        title: "Partnerschaften — Unabhängige Sicherheitsprüfungen für MSPs, IT & Kanzleien",
-        description:
-          "Unabhängige Zusammenarbeit in der offensiven IT-Sicherheit für MSPs, IT-Dienstleister, Softwarehäuser, Kanzleien und Datenschutzberater. Technische Ergänzung ohne Ersatz Ihres IT-Partners.",
-      },
     },
   },
   jsonLd: {
@@ -70,17 +50,17 @@ export const de: Dictionary = {
       {
         name: "Penetrationstests",
         description:
-          "Manuelle Sicherheitsprüfungen auf vorab im Scoping bewerteten Perimetern und Modi mit Fokus auf Anwendungslogik, Zugriffskontrollen und reale Ausnutzbarkeit.",
+          "Manuelle Penetrationstests für Webanwendungen, APIs und Infrastrukturen mit Fokus auf Geschäftslogik-Schwächen, Authentifizierungs-Bypässe und reale Ausnutzbarkeit.",
       },
       {
         name: "Schwachstellenanalysen (Vulnerability Assessment)",
         description:
-          "Systematische Prüfung innerhalb validierter Scopes von exponierten Flächen, Zugriffsrechten und Konfigurationen zur Erkennung und Priorisierung von Schwachstellen.",
+          "Systematische Prüfung exponierter Angriffsflächen, Zugriffsrechte und Konfigurationen zur Erkennung und Priorisierung kritischer Schwachstellen.",
       },
       {
         name: "Ethical Hacking & Security Assessment",
         description:
-          "Gezielte offensive Sicherheitsprüfungen nach technischer Kontextbewertung mit im vereinbarten Scope festgelegten Ergebnissen.",
+          "Gezielte offensive Sicherheitsprüfungen für Systeme, Anwendungen und Entwicklungsprozesse (einschließlich ergänzender technischer Unterstützung bei Secure Code Review und DevSecOps) mit konkreten Handlungsempfehlungen.",
       },
     ],
     faqs: [
@@ -118,8 +98,6 @@ export const de: Dictionary = {
       home: "Home",
       perChi: "Für wen",
       metodologia: "Methode",
-      collaborazioni: "Partnerschaften",
-      chiSono: "Über mich",
     },
     cta: "ERSTGESPRÄCH VEREINBAREN",
   },
@@ -188,11 +166,8 @@ export const de: Dictionary = {
   footer: {
     ariaLabel: "Berufliche Angaben und Links",
     navLabel: "Seiten",
-    servicesLabel: "Leistungen",
     profilesLabel: "Verifizierte Profile",
     bookingLabel: "Termin",
-    penetrationTestingLabel: "Penetrationstests",
-    vulnerabilityAssessmentLabel: "Schwachstellenanalyse",
   },
   perChi: {
     headingLine1: "RISIKEN ACHTEN NICHT",
