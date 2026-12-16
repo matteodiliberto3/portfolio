@@ -91,6 +91,12 @@ export interface Dictionary {
     ctaPrimary: string;
     ctaDirect: string;
   };
+  footer: {
+    ariaLabel: string;
+    navLabel: string;
+    profilesLabel: string;
+    bookingLabel: string;
+  };
   perChi: {
     headingLine1: string;
     headingLine2: string;

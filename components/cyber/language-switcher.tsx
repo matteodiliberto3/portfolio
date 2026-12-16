@@ -1,16 +1,20 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { LOCALES } from "@/lib/i18n";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { getLocalizedPath, LOCALES, resolveRouteFromPathname } from "@/lib/i18n";
 import { useI18n } from "@/components/i18n/locale-provider";
 
 export function LanguageSwitcher({ className }: { className?: string }) {
-  const { locale, setLocale, t } = useI18n();
+  const { locale, t } = useI18n();
+  const pathname = usePathname();
   const activeIndex = Math.max(0, LOCALES.indexOf(locale));
+  const resolved = resolveRouteFromPathname(pathname ?? "/");
+  const currentRoute = resolved?.route ?? "home";
 
   return (
-    <div
-      role="group"
+    <nav
       aria-label={t.lang.switcherLabel}
       className={className ? `cyber-lang-switch ${className}` : "cyber-lang-switch"}
       style={{ ["--lang-idx" as string]: activeIndex } as CSSProperties}
@@ -18,18 +22,19 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       <div className="cyber-lang-track">
         {LOCALES.map((code) => {
           const active = locale === code;
+          const href = getLocalizedPath(currentRoute, code);
           return (
-            <button
+            <Link
               key={code}
-              type="button"
-              className="cyber-lang-btn"
-              aria-pressed={active}
-              title={t.lang.names[code]}
+              href={href}
+              hrefLang={code}
               lang={code}
-              onClick={() => setLocale(code)}
+              className="cyber-lang-btn"
+              aria-current={active ? "page" : undefined}
+              title={t.lang.names[code]}
             >
               {code.toUpperCase()}
-            </button>
+            </Link>
           );
         })}
       </div>
@@ -42,6 +47,6 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           </span>
         ))}
       </div>
-    </div>
+    </nav>
   );
 }

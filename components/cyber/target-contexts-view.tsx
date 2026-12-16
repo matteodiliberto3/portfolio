@@ -25,6 +25,7 @@ import {
   SANS_FONT,
 } from "@/components/cyber/dither-primitives";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { getLocalizedPath } from "@/lib/i18n";
 
 function isBuyerSegmentKey(value: string): value is BuyerSegmentKey {
   return (BUYER_SEGMENT_KEYS as readonly string[]).includes(value);
@@ -63,17 +64,19 @@ function SegmentSchemaPanel({
       }}
     >
       {/* Intestazione schematica */}
-      <div
+      <h4
         style={{
+          margin: 0,
           fontFamily: DISPLAY_FONT,
           fontSize: "1.45rem",
+          fontWeight: 700,
           lineHeight: 1.08,
           textTransform: "uppercase",
           color: PALETTE.inkStrong,
         }}
       >
         {segment.schemaTitle}
-      </div>
+      </h4>
 
       {/* Flusso nodi di rischio */}
       <ol
@@ -173,8 +176,9 @@ function SegmentSchemaPanel({
           gap: "6px",
         }}
       >
-        <div
+        <h4
           style={{
+            margin: 0,
             fontFamily: MONO_FONT,
             fontSize: "11px",
             fontWeight: 700,
@@ -184,7 +188,7 @@ function SegmentSchemaPanel({
           }}
         >
           {segment.deliverableTitle}
-        </div>
+        </h4>
         <div
           style={{
             fontFamily: SANS_FONT,
@@ -213,7 +217,7 @@ function SegmentSchemaPanel({
 }
 
 export function TargetContextsView() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const segments = useMemo(() => buildBuyerSegments(t.segments), [t.segments]);
   const [activeKey, setActiveKey] = useState<BuyerSegmentKey | null>(null);
   const [revealedKey, setRevealedKey] = useState<BuyerSegmentKey | null>(null);
@@ -370,8 +374,6 @@ export function TargetContextsView() {
     });
   };
 
-  const revealedSegment: BuyerSegment | null = revealedKey ? segments[revealedKey] : null;
-
   return (
     <div
       style={{
@@ -467,7 +469,7 @@ export function TargetContextsView() {
                     role="tab"
                     id={`per-chi-tab-${key}`}
                     aria-selected={isSelected}
-                    aria-controls="per-chi-stage"
+                    aria-controls={`per-chi-panel-${key}`}
                     tabIndex={isSelected || (activeKey === null && index === 0) ? 0 : -1}
                     className="cyber-chapter-pill"
                     data-active={isSelected ? "true" : undefined}
@@ -537,134 +539,145 @@ export function TargetContextsView() {
             margin: "0 auto",
           }}
         >
-          {revealedKey && revealedSegment ? (
-            <article
-              key={`${revealedKey}-${revealSeq}`}
-              role="tabpanel"
-              id={`per-chi-panel-${revealedKey}`}
-              aria-labelledby={`per-chi-tab-${revealedKey}`}
-              className="cyber-chapter-grid"
-            >
-              {/* Colonna SX: Identità contesto + Testi completi + Azione */}
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  maxWidth: "64ch",
-                }}
+          <noscript>
+            <style>{`.cyber-chapter-grid[hidden]{display:grid!important;margin-bottom:48px}`}</style>
+          </noscript>
+
+          {BUYER_SEGMENT_KEYS.map((key) => {
+            const segment = segments[key];
+            const isRevealed = revealedKey === key;
+
+            return (
+              <article
+                key={isRevealed ? `${key}-${revealSeq}` : key}
+                role="tabpanel"
+                id={`per-chi-panel-${key}`}
+                aria-labelledby={`per-chi-tab-${key}`}
+                tabIndex={isRevealed ? 0 : -1}
+                hidden={!isRevealed}
+                className="cyber-chapter-grid"
               >
-                <div className="cyber-reveal-head">
-                  <h2
-                    style={{
-                      margin: 0,
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "10px",
-                      fontFamily: MONO_FONT,
-                      fontSize: "13px",
-                      fontWeight: 700,
-                      letterSpacing: "0.09em",
-                      textTransform: "uppercase",
-                      color: revealedSegment.accentInk,
-                    }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        width: "18px",
-                        height: "2px",
-                        background: revealedSegment.accentInk,
-                        flexShrink: 0,
-                      }}
-                    />
-                    {revealedSegment.label}
-                  </h2>
-
-                  <h3
-                    style={{
-                      margin: "10px 0 0 0",
-                      fontFamily: DISPLAY_FONT,
-                      fontSize: "clamp(1.85rem, 3.3vw, 2.75rem)",
-                      lineHeight: 1.06,
-                      textTransform: "uppercase",
-                      textWrap: "balance",
-                      color: PALETTE.inkStrong,
-                    }}
-                  >
-                    {revealedSegment.headline}
-                  </h3>
-                </div>
-
+                {/* Colonna SX: Identità contesto + Testi completi + Azione */}
                 <div
-                  className="cyber-reveal-body"
                   style={{
-                    marginTop: "22px",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "14px",
+                    maxWidth: "64ch",
                   }}
                 >
-                  {revealedSegment.intro.map((paragraph, index) => (
+                  <div className="cyber-reveal-head">
+                    <h2
+                      style={{
+                        margin: 0,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        fontFamily: MONO_FONT,
+                        fontSize: "13px",
+                        fontWeight: 700,
+                        letterSpacing: "0.09em",
+                        textTransform: "uppercase",
+                        color: segment.accentInk,
+                      }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          width: "18px",
+                          height: "2px",
+                          background: segment.accentInk,
+                          flexShrink: 0,
+                        }}
+                      />
+                      {segment.label}
+                    </h2>
+
+                    <h3
+                      style={{
+                        margin: "10px 0 0 0",
+                        fontFamily: DISPLAY_FONT,
+                        fontSize: "clamp(1.85rem, 3.3vw, 2.75rem)",
+                        lineHeight: 1.06,
+                        textTransform: "uppercase",
+                        textWrap: "balance",
+                        color: PALETTE.inkStrong,
+                      }}
+                    >
+                      {segment.headline}
+                    </h3>
+                  </div>
+
+                  <div
+                    className="cyber-reveal-body"
+                    style={{
+                      marginTop: "22px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "14px",
+                    }}
+                  >
+                    {segment.intro.map((paragraph, index) => (
+                      <p
+                        key={index}
+                        style={{
+                          margin: 0,
+                          fontFamily: SANS_FONT,
+                          fontSize: "16px",
+                          lineHeight: 1.66,
+                          color: PALETTE.ink,
+                        }}
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+
                     <p
-                      key={index}
+                      style={{
+                        margin: "10px 0",
+                        paddingLeft: "16px",
+                        borderLeft: `3px solid ${segment.accentInk}`,
+                        fontFamily: SANS_FONT,
+                        fontSize: "20px",
+                        lineHeight: 1.45,
+                        fontWeight: 600,
+                        color: PALETTE.inkStrong,
+                      }}
+                    >
+                      {segment.statement}
+                    </p>
+
+                    <p
                       style={{
                         margin: 0,
                         fontFamily: SANS_FONT,
                         fontSize: "16px",
                         lineHeight: 1.66,
-                        color: PALETTE.ink,
+                        color: PALETTE.inkSecondary,
                       }}
                     >
-                      {paragraph}
+                      {segment.approach}
                     </p>
-                  ))}
+                  </div>
 
-                  <p
-                    style={{
-                      margin: "10px 0",
-                      paddingLeft: "16px",
-                      borderLeft: `3px solid ${revealedSegment.accentInk}`,
-                      fontFamily: SANS_FONT,
-                      fontSize: "20px",
-                      lineHeight: 1.45,
-                      fontWeight: 600,
-                      color: PALETTE.inkStrong,
-                    }}
-                  >
-                    {revealedSegment.statement}
-                  </p>
-
-                  <p
-                    style={{
-                      margin: 0,
-                      fontFamily: SANS_FONT,
-                      fontSize: "16px",
-                      lineHeight: 1.66,
-                      color: PALETTE.inkSecondary,
-                    }}
-                  >
-                    {revealedSegment.approach}
-                  </p>
+                  <div className="cyber-reveal-cta" style={{ marginTop: "28px" }}>
+                    <Link
+                      href={getLocalizedPath("prenota", locale)}
+                      className={`cyber-segment-btn ${segment.buttonClass}`}
+                    >
+                      {segment.cta}
+                      <ArrowIcon direction="right" variant="display" />
+                    </Link>
+                  </div>
                 </div>
 
-                <div className="cyber-reveal-cta" style={{ marginTop: "28px" }}>
-                  <Link
-                    href="/prenota"
-                    className={`cyber-segment-btn ${revealedSegment.buttonClass}`}
-                  >
-                    {revealedSegment.cta}
-                    <ArrowIcon direction="right" variant="display" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Colonna DX: Schema del meccanismo di rischio + Cosa ottieni */}
-              <SegmentSchemaPanel
-                segment={revealedSegment}
-                asideAriaLabel={`${t.perChi.asideAriaLabelPrefix} ${revealedSegment.label}`}
-              />
-            </article>
-          ) : null}
+                {/* Colonna DX: Schema del meccanismo di rischio + Cosa ottieni */}
+                <SegmentSchemaPanel
+                  segment={segment}
+                  asideAriaLabel={`${t.perChi.asideAriaLabelPrefix} ${segment.label}`}
+                />
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -686,7 +699,7 @@ export function TargetContextsView() {
           }}
         >
           <Link
-            href="/"
+            href={getLocalizedPath("home", locale)}
             className="cyber-ghost-white cyber-perchi-footer-left"
           >
             <ArrowIcon direction="left" />
@@ -702,7 +715,7 @@ export function TargetContextsView() {
           </button>
 
           <Link
-            href="/metodologia"
+            href={getLocalizedPath("metodologia", locale)}
             className="cyber-ghost-white cyber-perchi-footer-right"
           >
             {t.perChi.methodLink}

@@ -10,84 +10,84 @@ export const it: Dictionary = {
     },
   },
   metadata: {
-    siteTitleDefault: "Matteo Di Liberto — Cybersecurity Engineer & Penetration Testing",
+    siteTitleDefault: "Matteo Di Liberto — Offensive Security Consultant & Penetration Testing",
     siteTitleTemplate: "%s — Matteo Di Liberto",
     siteDescription:
-      "Matteo Di Liberto — Ingegnere informatico e consulente di Cybersecurity: Penetration Testing, Audit del codice, DevSecOps e messa in sicurezza di infrastrutture cloud e sistemi AI.",
-    jobTitle: "Cybersecurity Engineer · Penetration Testing & Security Advisory",
+      "Matteo Di Liberto — Consulente indipendente in cybersecurity offensiva: Ethical Hacking, Penetration Testing e Vulnerability Assessment per aziende a Gallarate, Varese, Milano e in Lombardia.",
+    jobTitle: "Offensive Security Consultant",
     countryName: "Italia",
     pages: {
       home: {
-        title: "Cybersecurity — Matteo Di Liberto",
+        title: "Matteo Di Liberto — Offensive Security Consultant | Penetration Testing",
         description:
-          "Il mondo digitale è cambiato. Verifiche di sicurezza su sistemi, accessi e applicazioni per aiutare imprese, startup e organizzazioni a individuare i rischi prima che diventino un problema.",
+          "Consulente indipendente in cybersecurity offensiva a Gallarate, Varese, Milano e in Lombardia. Ethical Hacking, Penetration Testing e Vulnerability Assessment per PMI, startup e organizzazioni.",
       },
       perChi: {
-        title: "Per chi",
+        title: "Per chi — Penetration Testing per PMI, Startup e Aziende",
         description:
-          "Il rischio non guarda le dimensioni della tua azienda: verifiche di sicurezza per imprenditori e PMI, startup e software house, multinazionali e grandi organizzazioni.",
+          "Il rischio non guarda le dimensioni della tua azienda: penetration testing e vulnerability assessment per imprenditori e PMI, startup e software house, multinazionali e grandi organizzazioni.",
         ogDescription:
-          "Imprenditori e PMI, startup e software house, multinazionali e grandi organizzazioni: come individuare e gestire i rischi informatici nel tuo contesto.",
+          "Imprenditori e PMI, startup e software house, multinazionali e grandi organizzazioni: verifiche di cybersecurity offensiva mirate al tuo contesto.",
       },
       metodologia: {
-        title: "Metodo",
+        title: "Metodo — Deconstruct, Exploit, Remediate",
         description:
-          "Non puoi proteggere ciò che non conosci: Deconstruct, Exploit, Remediate. Il metodo in tre fasi per individuare e risolvere i rischi di sicurezza.",
+          "Non puoi proteggere ciò che non conosci: Deconstruct, Exploit, Remediate. Il metodo in tre fasi per penetration testing, ethical hacking e vulnerability assessment.",
       },
       prenota: {
         title: "Prenota un primo confronto",
         description:
-          "Trenta minuti su Google Meet con Matteo Di Liberto per valutare la situazione della tua azienda, i rischi concreti e i primi passi di verifica.",
+          "Trenta minuti su Google Meet con Matteo Di Liberto, consulente indipendente in cybersecurity offensiva, per valutare rischi concreti e perimetro di verifica.",
       },
     },
   },
   jsonLd: {
     websiteDescription:
-      "Matteo Di Liberto — Ingegnere informatico e consulente di Cybersecurity: Penetration Testing, Audit del codice, DevSecOps e messa in sicurezza di infrastrutture cloud e sistemi AI.",
+      "Matteo Di Liberto — Consulente indipendente in cybersecurity offensiva: Ethical Hacking, Penetration Testing e Vulnerability Assessment per aziende in Lombardia, Italia e da remoto.",
     serviceDescription:
-      "Servizi di Cybersecurity ad alta intensità tecnica: Penetration Testing, Audit del codice sorgente, DevSecOps e messa in sicurezza di infrastrutture cloud.",
+      "Consulenza indipendente in cybersecurity offensiva: Ethical Hacking, Penetration Testing manuale e Vulnerability Assessment per aziende, PMI e software house a Gallarate, Varese, Milano e in Lombardia.",
     offers: [
       {
-        name: "Penetration Testing Web & API",
+        name: "Penetration Testing",
         description:
-          "Test d'intrusione manuale mirato a fallacie di logica di business, bypass di autenticazione e vulnerabilità OWASP.",
+          "Test d'intrusione manuale su applicazioni web, API e infrastrutture mirato a fallacie di logica di business, bypass di autenticazione e vulnerabilità reali.",
       },
       {
-        name: "Audit del Codice & DevSecOps",
+        name: "Vulnerability Assessment",
         description:
-          "Revisione del sorgente, hardening delle dipendenze e integrazione di pipeline CI/CD con scansione e proof automatici.",
+          "Valutazione sistematica delle superfici esposte, degli accessi e delle configurazioni per individuare e prioritizzare le vulnerabilità critiche.",
       },
       {
-        name: "Hardening Cloud & MLOps Security",
+        name: "Ethical Hacking & Security Assessment",
         description:
-          "Isolamento ambienti containerizzati, policy zero-trust IAM e protezione da prompt injection su pipeline AI.",
+          "Verifiche offensive mirate su sistemi, applicazioni e processi di sviluppo (con supporto tecnico su secure code review e DevSecOps) e indicazioni operative di remediation.",
       },
     ],
     faqs: [
       {
         question: "Chi è Matteo Di Liberto?",
         answer:
-          "Ingegnere informatico specializzato in Cybersecurity, MLOps e architetture resilienti. Conduco penetration test manuali, revisioni del codice sorgente e audit di sicurezza per aziende e team di sviluppo che trattano dati e flussi critici.",
+          "Consulente indipendente in cybersecurity offensiva specializzato in Ethical Hacking, Penetration Testing e Vulnerability Assessment. Opera tra Gallarate, Varese, Milano, Lombardia e da remoto per PMI, software house e organizzazioni.",
       },
       {
-        question: "Quali servizi di Cybersecurity offri?",
+        question: "Quali servizi di cybersecurity offensiva offri?",
         answer:
-          "Penetration testing per applicazioni web e API (OWASP Top 10 e fallacie di logica applicativa), audit del codice sorgente e pipeline DevSecOps, hardening di infrastrutture cloud/container, e security assessment per sistemi e modelli AI/ML.",
+          "Penetration testing manuale per applicazioni web, API e reti, vulnerability assessment, ethical hacking e verifiche mirate su accessi, configurazioni e codice applicativo.",
       },
       {
         question: "In cosa si differenzia la tua analisi da uno scanner automatico?",
         answer:
-          "Gli scanner automatici producono rumore, falsi positivi e non comprendono la logica di business. Io conduco test manuali per simulare un attaccante reale, fornendo per ogni falla un proof-of-concept riproducibile e il codice corretto per risolverla.",
+          "Gli scanner automatici producono rumore, falsi positivi e non comprendono la logica di business. Conduco verifiche manuali per simulare scenari di attacco realistici, fornendo evidenze riproducibili e priorità concrete di remediation.",
       },
       {
-        question: "Cosa viene rilasciato al termine di un security assessment?",
+        question: "Cosa viene rilasciato al termine di una verifica di sicurezza?",
         answer:
-          "Un report esecutivo con matrice di rischio per il management e un report tecnico dettagliato per gli sviluppatori, completo di step di riproduzione, patch consigliate e una sessione di ri-test inclusa per validare le correzioni.",
+          "Un quadro esecutivo chiaro con priorità di rischio per il management e un report tecnico dettagliato con evidenze riproducibili e indicazioni operative per risolvere le criticità.",
       },
       {
         question: "Come si avvia una collaborazione?",
         answer:
-          "Con una chiamata di 30 minuti protetta da NDA per definire perimetro d'ingaggio, asset critici e vincoli operativi. Si prenota direttamente online scegliendo uno slot disponibile.",
+          "Con una prima chiamata conoscitiva di 30 minuti su Google Meet per inquadrare sistemi, perimetro e priorità operative. Si prenota direttamente online scegliendo uno slot disponibile.",
       },
     ],
   },
@@ -162,6 +162,12 @@ export const it: Dictionary = {
     p2: "Non devi conoscere tutte le risposte oggi. Devi sapere da dove iniziare a cercarle.",
     ctaPrimary: "Prenota un primo confronto",
     ctaDirect: "Contatto diretto",
+  },
+  footer: {
+    ariaLabel: "Informazioni professionali e collegamenti",
+    navLabel: "Pagine",
+    profilesLabel: "Profili verificati",
+    bookingLabel: "Prenota",
   },
   perChi: {
     headingLine1: "IL RISCHIO NON GUARDA",

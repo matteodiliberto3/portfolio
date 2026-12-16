@@ -1,33 +1,25 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/site";
+import {
+  getAllPublicEntries,
+  getRouteAlternates,
+  ROUTE_SITEMAP_META,
+} from "@/lib/i18n";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  return [
-    {
-      url: absoluteUrl("/"),
+  return getAllPublicEntries().map(({ route, locale, url }) => {
+    const alternates = getRouteAlternates(route, locale);
+    const meta = ROUTE_SITEMAP_META[route];
+
+    return {
+      url,
       lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: absoluteUrl("/per-chi"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: absoluteUrl("/metodologia"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: absoluteUrl("/prenota"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+      changeFrequency: meta.changeFrequency,
+      priority: meta.priority,
+      alternates: {
+        languages: alternates.languages,
+      },
+    };
+  });
 }

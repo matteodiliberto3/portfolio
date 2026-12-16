@@ -4,6 +4,7 @@ import { track } from "@vercel/analytics";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/cyber/arrow-icon";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { getLocalizedPath } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/i18n";
 import {
   useCallback,
@@ -127,7 +128,7 @@ export function Booking() {
   useEffect(() => {
     if (cache[month] || failed[month] || inflight.current.has(month)) return;
     inflight.current.add(month);
-    fetch(`/api/disponibilita?mese=${month}`)
+    fetch(`/api/disponibilita?mese=${month}&locale=${locale}`)
       .then(async (r) => {
         if (!r.ok) throw new Error("availability");
         return (await r.json()) as Availability;
@@ -135,7 +136,7 @@ export function Booking() {
       .then((a) => setCache((c) => ({ ...c, [month]: a })))
       .catch(() => setFailed((f) => ({ ...f, [month]: true })))
       .finally(() => inflight.current.delete(month));
-  }, [month, cache, failed]);
+  }, [month, locale, cache, failed]);
 
   const retryMonth = () => {
     setFailed((f) => {
@@ -295,7 +296,10 @@ export function Booking() {
               <ArrowIcon direction="right" variant="display" />
             </a>
           ) : null}
-          <Link className={booked.meet ? "bk-done-secondary press" : "bk-done-primary press"} href="/">
+          <Link
+            className={booked.meet ? "bk-done-secondary press" : "bk-done-primary press"}
+            href={getLocalizedPath("home", locale)}
+          >
             {b.backToSiteDone}
             <ArrowIcon direction="right" variant="display" />
           </Link>

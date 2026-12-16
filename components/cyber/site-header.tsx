@@ -6,13 +6,13 @@ import { ArrowIcon } from "@/components/cyber/arrow-icon";
 import { LanguageSwitcher } from "@/components/cyber/language-switcher";
 import { FixedLocaleLabel } from "@/components/i18n/fixed-locale-label";
 import { useI18n } from "@/components/i18n/locale-provider";
-import { getDictionary, LOCALES } from "@/lib/i18n";
+import { getDictionary, getLocalizedPath, LOCALES, type RouteKey } from "@/lib/i18n";
 
-const NAV_ROUTES = [
-  { key: "home", href: "/" },
-  { key: "perChi", href: "/per-chi" },
-  { key: "metodologia", href: "/metodologia" },
-] as const;
+const NAV_ROUTES: ReadonlyArray<{ key: Exclude<RouteKey, "prenota"> }> = [
+  { key: "home" },
+  { key: "perChi" },
+  { key: "metodologia" },
+];
 
 const ALL_NAV_LABELS = {
   home: LOCALES.map((l) => getDictionary(l).header.nav.home),
@@ -29,7 +29,7 @@ export function SiteHeader({
   active: "home" | "per-chi" | "metodologia";
   hideOnScrollMiddle?: boolean;
 }) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [hidden, setHidden] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
 
@@ -85,7 +85,7 @@ export function SiteHeader({
       data-hidden={isHidden ? "true" : undefined}
       aria-hidden={isHidden || undefined}
     >
-      <Link href="/" className="cyber-brand">
+      <Link href={getLocalizedPath("home", locale)} className="cyber-brand">
         {t.header.brand}
       </Link>
 
@@ -96,7 +96,7 @@ export function SiteHeader({
             return (
               <Link
                 key={item.key}
-                href={item.href}
+                href={getLocalizedPath(item.key, locale)}
                 className="cyber-nav-link"
                 data-active={isActive ? "true" : undefined}
                 aria-current={isActive ? "page" : undefined}
@@ -112,7 +112,7 @@ export function SiteHeader({
           })}
         </nav>
 
-        <Link href="/prenota" className="cyber-topbar-cta">
+        <Link href={getLocalizedPath("prenota", locale)} className="cyber-topbar-cta">
           <FixedLocaleLabel values={ALL_CTA_LABELS} active={t.header.cta} align="center" />
           <ArrowIcon direction="right" />
         </Link>

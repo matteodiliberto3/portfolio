@@ -2,8 +2,8 @@ export const LOCALES = ["it", "en", "de"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
-/** Default fallback when the browser prefers an unsupported language. */
-export const DEFAULT_LOCALE: Locale = "en";
+/** Default canonical locale (Italian lives on root `/`). */
+export const DEFAULT_LOCALE: Locale = "it";
 
 export const LOCALE_COOKIE = "site-locale";
 

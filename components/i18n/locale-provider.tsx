@@ -2,19 +2,17 @@
 
 import {
   createContext,
-  startTransition,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
   type ReactNode,
 } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   getDictionary,
+  getLocalizedPath,
   INTL_LOCALE,
-  LOCALE_COOKIE,
+  resolveRouteFromPathname,
   type Dictionary,
   type Locale,
 } from "@/lib/i18n";
@@ -36,23 +34,18 @@ export function LocaleProvider({
   children: ReactNode;
 }) {
   const router = useRouter();
-  const [locale, setLocaleState] = useState<Locale>(initialLocale);
-
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+  const pathname = usePathname();
+  const locale = initialLocale;
 
   const setLocale = useCallback(
     (next: Locale) => {
       if (next === locale) return;
-      document.cookie = `${LOCALE_COOKIE}=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
-      document.documentElement.lang = next;
-      setLocaleState(next);
-      startTransition(() => {
-        router.refresh();
-      });
+      const resolved = resolveRouteFromPathname(pathname ?? "/");
+      const targetRoute = resolved?.route ?? "home";
+      const hash = typeof window !== "undefined" ? window.location.hash : "";
+      router.push(`${getLocalizedPath(targetRoute, next)}${hash}`);
     },
-    [locale, router],
+    [locale, pathname, router],
   );
 
   const value = useMemo<LocaleContextValue>(

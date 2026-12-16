@@ -10,84 +10,84 @@ export const de: Dictionary = {
     },
   },
   metadata: {
-    siteTitleDefault: "Matteo Di Liberto — Cybersecurity Engineer & Penetration Testing",
+    siteTitleDefault: "Matteo Di Liberto — Berater für offensive IT-Sicherheit & Penetrationstests",
     siteTitleTemplate: "%s — Matteo Di Liberto",
     siteDescription:
-      "Matteo Di Liberto — Informatikingenieur und Cybersecurity-Berater: Penetration Testing, Quellcode-Audits, DevSecOps sowie Absicherung von Cloud-Infrastrukturen und KI-Systemen.",
-    jobTitle: "Cybersecurity Engineer · Penetration Testing & Security Advisory",
+      "Matteo Di Liberto — Unabhängiger Berater für offensive IT-Sicherheit: Ethical Hacking, Penetrationstests und Schwachstellenanalysen für Unternehmen in Gallarate, Varese, Mailand, der Lombardei und international.",
+    jobTitle: "Unabhängiger Berater für offensive IT-Sicherheit",
     countryName: "Italien",
     pages: {
       home: {
-        title: "Cybersecurity — Matteo Di Liberto",
+        title: "Matteo Di Liberto — Berater für offensive IT-Sicherheit & Penetrationstests",
         description:
-          "Die digitale Welt hat sich verändert. Gezielte Sicherheitsprüfungen für Systeme, Zugriffe und Anwendungen, damit Unternehmen, Startups und Konzerne Risiken erkennen, bevor sie zum Schaden werden.",
+          "Unabhängiger Berater für offensive IT-Sicherheit in Varese, Mailand, der Lombardei und international. Ethical Hacking, Penetrationstests und Schwachstellenanalysen für KMU, Startups und Unternehmen.",
       },
       perChi: {
-        title: "Für wen",
+        title: "Für wen — Penetrationstests für KMU, Startups & Unternehmen",
         description:
-          "Risiken achten nicht auf Unternehmensgrößen: Sicherheitsprüfungen für Unternehmer & KMU, Startups & Softwarehäuser sowie Großunternehmen.",
+          "Risiken achten nicht auf Unternehmensgrößen: Penetrationstests und Schwachstellenanalysen für Unternehmer & KMU, Startups & Softwarehäuser sowie Großunternehmen.",
         ogDescription:
-          "KMU, Startups & Softwarehäuser und internationale Unternehmen: So identifizieren und steuern Sie konkrete digitale Risiken in Ihrem Umfeld.",
+          "KMU, Startups & Softwarehäuser und internationale Unternehmen: gezielte Prüfungen der offensiven IT-Sicherheit für Ihr betriebliches Umfeld.",
       },
       metodologia: {
-        title: "Methode",
+        title: "Methode — Deconstruct, Exploit, Remediate",
         description:
-          "Man kann nicht schützen, was man nicht kennt: Deconstruct, Exploit, Remediate. Die dreistufige Methode zur Erkennung und Behebung konkreter Sicherheitsrisiken.",
+          "Man kann nicht schützen, was man nicht kennt: Deconstruct, Exploit, Remediate. Die dreistufige Methode für Penetrationstests, Ethical Hacking und Schwachstellenanalysen.",
       },
       prenota: {
         title: "Erstgespräch vereinbaren",
         description:
-          "Dreißig Minuten über Google Meet mit Matteo Di Liberto, um Ihre Systemlandschaft, reale Risiken und sinnvolle erste Prüfschritte einzuordnen.",
+          "Dreißig Minuten über Google Meet mit Matteo Di Liberto, unabhängiger Berater für offensive IT-Sicherheit, zur Einordnung konkreter Risiken und Prüfschritte.",
       },
     },
   },
   jsonLd: {
     websiteDescription:
-      "Matteo Di Liberto — Informatikingenieur und Cybersecurity-Berater: Penetration Testing, Code-Audits, DevSecOps sowie Absicherung von Cloud-Infrastrukturen und KI-Systemen.",
+      "Matteo Di Liberto — Unabhängiger Berater für offensive IT-Sicherheit: Ethical Hacking, Penetrationstests und Schwachstellenanalysen für Unternehmen in der Lombardei, Italien und international.",
     serviceDescription:
-      "Technisch fundierte Cybersecurity-Leistungen: Manuelle Penetrationstests, Quellcode-Audits, DevSecOps und Cloud-Hardening.",
+      "Unabhängige Beratung für offensive IT-Sicherheit: Ethical Hacking, manuelle Penetrationstests und Schwachstellenanalysen für Unternehmen, KMU und Softwarehäuser in Gallarate, Varese, Mailand, der Lombardei und remote.",
     offers: [
       {
-        name: "Web- & API-Penetrationstests",
+        name: "Penetrationstests",
         description:
-          "Manuelle Penetrationstests mit Fokus auf Geschäftslogik-Schwächen, Authentifizierungs-Bypässe und OWASP-Schwachstellen.",
+          "Manuelle Penetrationstests für Webanwendungen, APIs und Infrastrukturen mit Fokus auf Geschäftslogik-Schwächen, Authentifizierungs-Bypässe und reale Ausnutzbarkeit.",
       },
       {
-        name: "Code-Audit & DevSecOps",
+        name: "Schwachstellenanalysen (Vulnerability Assessment)",
         description:
-          "Analyse kritischer Codebases, Hardening von Abhängigkeiten sowie CI/CD-Integration automatisierter Sicherheitsprüfungen.",
+          "Systematische Prüfung exponierter Angriffsflächen, Zugriffsrechte und Konfigurationen zur Erkennung und Priorisierung kritischer Schwachstellen.",
       },
       {
-        name: "Cloud-Hardening & MLOps Security",
+        name: "Ethical Hacking & Security Assessment",
         description:
-          "Isolation containerisierter Umgebungen, Zero-Trust-IAM-Policies und Schutz vor Prompt Injection in KI-Pipelines.",
+          "Gezielte offensive Sicherheitsprüfungen für Systeme, Anwendungen und Entwicklungsprozesse (einschließlich ergänzender technischer Unterstützung bei Secure Code Review und DevSecOps) mit konkreten Handlungsempfehlungen.",
       },
     ],
     faqs: [
       {
         question: "Wer ist Matteo Di Liberto?",
         answer:
-          "Informatikingenieur mit Fokus auf Cybersecurity, MLOps und resiliente Architekturen. Ich führe manuelle Penetrationstests, Quellcode-Reviews und Sicherheitsaudits für Unternehmen mit kritischen Daten und Prozessen durch.",
+          "Unabhängiger Berater für offensive IT-Sicherheit mit Fokus auf Ethical Hacking, Penetrationstests und Schwachstellenanalysen für KMU, Softwarehäuser und Unternehmen in Gallarate, Varese, Mailand, der Lombardei sowie remote.",
       },
       {
-        question: "Welche Cybersecurity-Leistungen bieten Sie an?",
+        question: "Welche Leistungen im Bereich offensive IT-Sicherheit bieten Sie an?",
         answer:
-          "Penetrationstests für Webanwendungen und APIs (OWASP Top 10 und Geschäftslogik), Quellcode- und DevSecOps-Audits, Cloud-/Container-Hardening sowie Security Assessments für KI-/ML-Systeme.",
+          "Manuelle Penetrationstests für Webanwendungen, APIs und Netzwerke, Schwachstellenanalysen (Vulnerability Assessment), Ethical Hacking sowie gezielte Prüfungen von Zugriffen, Konfigurationen und Anwendungscode.",
       },
       {
         question: "Worin unterscheidet sich Ihre Prüfung von automatischen Scannern?",
         answer:
-          "Automatische Scanner erzeugen Rauschen und Fehlalarme, verstehen aber keine Geschäftslogik. Ich teste manuell wie ein realer Angreifer und liefere zu jeder Lücke einen reproduzierbaren Proof of Concept sowie konkrete Korrekturhinweise.",
+          "Automatische Scanner erzeugen Rauschen und Fehlalarme, verstehen aber keine Geschäftslogik. Ich teste manuell auf reale Ausnutzbarkeit und liefere reproduzierbare Nachweise sowie klare Prioritäten für die Behebung.",
       },
       {
-        question: "Welche Ergebnisse erhält man am Ende eines Assessments?",
+        question: "Welche Ergebnisse erhält man am Ende einer Sicherheitsprüfung?",
         answer:
-          "Einen Management-Überblick mit Risikomatrix sowie einen detaillierten technischen Bericht für Entwickler inklusive Reproduktionsschritten, Patch-Empfehlungen und anschließendem Re-Test.",
+          "Eine verständliche Management-Zusammenfassung mit Risikoprioritäten sowie einen detaillierten technischen Bericht mit reproduzierbaren Nachweisen und konkreten Behebungsschritten.",
       },
       {
         question: "Wie startet eine Zusammenarbeit?",
         answer:
-          "Mit einem 30-minütigen, durch NDA geschützten Gespräch zur Klärung von Scope, kritischen Systemen und Rahmenbedingungen — direkt online buchbar.",
+          "Mit einem 30-minütigen Erstgespräch über Google Meet zur Einordnung von Systemen, Scope und Prioritäten — direkt online buchbar.",
       },
     ],
   },
@@ -162,6 +162,12 @@ export const de: Dictionary = {
     p2: "Sie müssen heute nicht alle Antworten kennen. Sie müssen wissen, wo Sie mit der Suche beginnen.",
     ctaPrimary: "Erstgespräch vereinbaren",
     ctaDirect: "Direktkontakt",
+  },
+  footer: {
+    ariaLabel: "Berufliche Angaben und Links",
+    navLabel: "Seiten",
+    profilesLabel: "Verifizierte Profile",
+    bookingLabel: "Termin",
   },
   perChi: {
     headingLine1: "RISIKEN ACHTEN NICHT",

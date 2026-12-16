@@ -12,6 +12,7 @@ import {
   type DitherSceneKind,
 } from "@/components/cyber/dither-primitives";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { getLocalizedPath } from "@/lib/i18n";
 
 const RE_PILLARS: Array<{
   id: "deconstruct" | "exploit" | "remediate";
@@ -44,7 +45,7 @@ const RE_PILLARS: Array<{
 ];
 
 export function MethodologyView() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [cubeExploded, setCubeExploded] = useState(false);
   const [exploitActive, setExploitActive] = useState(false);
   const pillar0Ref = useRef<HTMLDivElement | null>(null);
@@ -265,7 +266,7 @@ export function MethodologyView() {
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
               <Link
-                href="/prenota"
+                href={getLocalizedPath("prenota", locale)}
                 className="cyber-action-primary"
                 style={{
                   padding: "14px 24px",
@@ -288,7 +289,7 @@ export function MethodologyView() {
                 <ArrowIcon direction="right" variant="display" />
               </Link>
               <Link
-                href="/"
+                href={getLocalizedPath("home", locale)}
                 className="cyber-action-secondary"
                 style={{
                   padding: "14px 20px",

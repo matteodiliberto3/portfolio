@@ -10,84 +10,84 @@ export const en: Dictionary = {
     },
   },
   metadata: {
-    siteTitleDefault: "Matteo Di Liberto — Cybersecurity Engineer & Penetration Testing",
+    siteTitleDefault: "Matteo Di Liberto — Independent Offensive Security Consultant",
     siteTitleTemplate: "%s — Matteo Di Liberto",
     siteDescription:
-      "Matteo Di Liberto — Computer Engineer and Cybersecurity Consultant: Penetration Testing, Source Code Audits, DevSecOps, and hardening of cloud infrastructures and AI systems.",
-    jobTitle: "Cybersecurity Engineer · Penetration Testing & Security Advisory",
+      "Matteo Di Liberto — Independent Offensive Security Consultant specializing in Ethical Hacking, Penetration Testing, and Vulnerability Assessment in Varese, Milan, Lombardy, Italy, and internationally.",
+    jobTitle: "Independent Offensive Security Consultant",
     countryName: "Italy",
     pages: {
       home: {
-        title: "Cybersecurity — Matteo Di Liberto",
+        title: "Matteo Di Liberto — Independent Offensive Security Consultant",
         description:
-          "The digital world has changed. Targeted security assessments across systems, access controls, and applications to help businesses, startups, and enterprises catch risks before they escalate.",
+          "Independent Offensive Security Consultant in Varese, Milan, Lombardy, and Italy. Ethical Hacking, Penetration Testing, and Vulnerability Assessment for SMEs, startups, and organizations.",
       },
       perChi: {
-        title: "Who it's for",
+        title: "Who It's For — Penetration Testing for SMEs, Startups & Enterprises",
         description:
-          "Risk does not check the size of your company: security reviews for business owners & SMEs, startups & software houses, and multinational organizations.",
+          "Risk does not check the size of your company: penetration testing and vulnerability assessment for business owners & SMEs, startups & software houses, and multinational organizations.",
         ogDescription:
-          "SMEs & business owners, startups & software houses, and large organizations: how to uncover and manage digital security risks in your operating context.",
+          "SMEs & business owners, startups & software houses, and large organizations: targeted offensive cybersecurity assessments for your operating context.",
       },
       metodologia: {
-        title: "Method",
+        title: "Method — Deconstruct, Exploit, Remediate",
         description:
-          "You cannot protect what you don't know: Deconstruct, Exploit, Remediate. A three-phase method to identify and resolve concrete security risks.",
+          "You cannot protect what you don't know: Deconstruct, Exploit, Remediate. A three-phase offensive security method for penetration testing and vulnerability assessment.",
       },
       prenota: {
-        title: "Book an initial call",
+        title: "Book an Initial Call",
         description:
-          "Thirty minutes on Google Meet with Matteo Di Liberto to review your company setup, real-world risks, and practical first steps.",
+          "Thirty minutes on Google Meet with Matteo Di Liberto, Independent Offensive Security Consultant, to review your systems, concrete risks, and assessment scope.",
       },
     },
   },
   jsonLd: {
     websiteDescription:
-      "Matteo Di Liberto — Computer Engineer and Cybersecurity Consultant: Penetration Testing, Source Code Audits, DevSecOps, and cloud & AI security hardening.",
+      "Matteo Di Liberto — Independent Offensive Security Consultant: Ethical Hacking, Penetration Testing, and Vulnerability Assessment for businesses in Lombardy, Italy, and internationally.",
     serviceDescription:
-      "High-rigor Cybersecurity services: Manual Penetration Testing, Source Code Audits, DevSecOps, and Cloud Infrastructure Hardening.",
+      "Independent offensive cybersecurity services: Ethical Hacking, manual Penetration Testing, and Vulnerability Assessment for businesses, SMEs, and software houses in Gallarate, Varese, Milan, Lombardy, and remotely.",
     offers: [
       {
-        name: "Web & API Penetration Testing",
+        name: "Penetration Testing",
         description:
-          "Manual intrusion testing focused on business-logic flaws, authentication bypasses, and OWASP Top 10 vulnerabilities.",
+          "Manual intrusion testing across web applications, APIs, and infrastructures targeting business-logic flaws, authentication bypasses, and real-world exploitability.",
       },
       {
-        name: "Code Audit & DevSecOps",
+        name: "Vulnerability Assessment",
         description:
-          "Source code security review, dependency hardening, and CI/CD pipeline integration with automated checks and proof verification.",
+          "Systematic review of exposed attack surfaces, access controls, and configurations to identify and prioritize critical security weaknesses.",
       },
       {
-        name: "Cloud Hardening & MLOps Security",
+        name: "Ethical Hacking & Security Assessment",
         description:
-          "Container isolation, zero-trust IAM policies, and prompt-injection defenses for production AI pipelines.",
+          "Targeted offensive security reviews across systems, applications, and development workflows (including secondary technical support on secure code review and DevSecOps) with actionable remediation guidance.",
       },
     ],
     faqs: [
       {
         question: "Who is Matteo Di Liberto?",
         answer:
-          "A Computer Engineer specializing in Cybersecurity, MLOps, and resilient architectures. I run manual penetration tests, source code reviews, and security assessments for organizations handling critical data and workflows.",
+          "An Independent Offensive Security Consultant specializing in Ethical Hacking, Penetration Testing, and Vulnerability Assessment, working with SMEs, software houses, and organizations across Gallarate, Varese, Milan, Lombardy, and remotely.",
       },
       {
-        question: "What Cybersecurity services do you provide?",
+        question: "What offensive cybersecurity services do you provide?",
         answer:
-          "Web and API penetration testing (OWASP Top 10 and business-logic flaws), source code and DevSecOps audits, cloud/container hardening, and security reviews for AI/ML systems.",
+          "Manual penetration testing for web applications, APIs, and networks, vulnerability assessments, ethical hacking, and targeted security reviews across access controls, configurations, and application code.",
       },
       {
         question: "How does your assessment differ from an automated scanner?",
         answer:
-          "Automated scanners generate noise and false positives while missing business logic. I test manually like a real attacker, delivering reproducible proofs of concept and remediation code for each finding.",
+          "Automated scanners generate noise and false positives while missing business logic. I conduct manual offensive testing to evaluate real exploitability and deliver reproducible evidence with practical remediation priorities.",
       },
       {
         question: "What is delivered at the end of a security assessment?",
         answer:
-          "An executive risk matrix for leadership plus a detailed technical report for developers with reproduction steps, recommended fixes, and an included re-test to validate patches.",
+          "A clear executive overview with risk priorities for leadership alongside a detailed technical report containing reproducible findings and actionable remediation guidance.",
       },
       {
         question: "How do we get started?",
         answer:
-          "With a 30-minute NDA-covered call to define engagement scope, critical assets, and operational constraints. You can book a slot directly online.",
+          "With a 30-minute introductory call on Google Meet to frame your systems, scope, and priorities. You can book an available slot directly online.",
       },
     ],
   },
@@ -162,6 +162,12 @@ export const en: Dictionary = {
     p2: "You don't need all the answers today. You need to know where to start looking for them.",
     ctaPrimary: "Book an initial call",
     ctaDirect: "Direct contact",
+  },
+  footer: {
+    ariaLabel: "Professional details and links",
+    navLabel: "Pages",
+    profilesLabel: "Verified profiles",
+    bookingLabel: "Book a call",
   },
   perChi: {
     headingLine1: "RISK DOESN'T CHECK",

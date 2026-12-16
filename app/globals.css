@@ -2740,6 +2740,7 @@ html[data-intro-hold] .portrait-mask img {
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-decoration: none;
   transition:
     background-color 140ms ease,
     color 140ms ease,
@@ -2767,7 +2768,7 @@ html[data-intro-hold] .portrait-mask img {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cyber-lang-btn:not([aria-pressed="true"]):hover {
+  .cyber-lang-btn:not([aria-pressed="true"]):not([aria-current="page"]):hover {
     background: #14141b;
     color: #f4f3fa;
   }
@@ -3003,6 +3004,10 @@ html[data-intro-hold] .portrait-mask img {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 4vw, 44px);
   align-items: start;
+}
+
+.cyber-chapter-grid[hidden] {
+  display: none;
 }
 
 @media (min-width: 960px) {

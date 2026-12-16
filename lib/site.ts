@@ -1,49 +1,157 @@
-import { getDictionary, INTL_LOCALE, type Locale } from "@/lib/i18n";
+import type { Metadata } from "next";
+import { ENTITY, getLocalizedEntity } from "@/lib/entity";
+import {
+  getAbsoluteLocalizedUrl,
+  getDictionary,
+  getRouteAlternates,
+  INTL_LOCALE,
+  LOCALES,
+  OG_LOCALE,
+  type Locale,
+  type RouteKey,
+} from "@/lib/i18n";
 
 /** Canonical origin. www redirects here. */
-export const siteUrl = "https://matteodiliberto.it";
+export const siteUrl = ENTITY.url;
 
-export const siteName = "Matteo Di Liberto";
+export const siteName = ENTITY.name;
 
-export const siteDescription =
-  "Matteo Di Liberto — Ingegnere informatico e consulente di Cybersecurity: Penetration Testing, Audit del codice, DevSecOps e messa in sicurezza di infrastrutture cloud e sistemi AI.";
+export const siteDescription = ENTITY.localized.it.shortDescription;
 
-export const githubUrl = "https://github.com/matteodiliberto3";
+export const githubUrl = ENTITY.profiles.github;
 
-export const jobTitle = "Cybersecurity Engineer · Penetration Testing & Security Advisory";
+export const linkedinUrl = ENTITY.profiles.linkedin;
+
+export const jobTitle = ENTITY.localized.it.jobTitle;
 
 export const faqs = getDictionary("it").jsonLd.faqs;
 
 export function absoluteUrl(path = "/") {
+  if (path === "/") return siteUrl;
   return new URL(path, siteUrl).toString();
 }
 
-export function personJsonLd(locale: Locale = "it") {
+const indexable = process.env.VERCEL_ENV !== "preview";
+
+export function buildLocaleLayoutMetadata(locale: Locale): Metadata {
+  const entity = getLocalizedEntity(locale);
+  const alternateOgLocales = LOCALES.filter((code) => code !== locale).map(
+    (code) => OG_LOCALE[code],
+  );
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: entity.siteTitleDefault,
+      template: entity.siteTitleTemplate,
+    },
+    description: entity.shortDescription,
+    applicationName: ENTITY.name,
+    authors: [{ name: ENTITY.name, url: siteUrl }],
+    creator: ENTITY.name,
+    category: "cybersecurity",
+    robots: indexable
+      ? { index: true, follow: true }
+      : { index: false, follow: false },
+    openGraph: {
+      type: "website",
+      locale: OG_LOCALE[locale],
+      alternateLocale: alternateOgLocales,
+      url: getAbsoluteLocalizedUrl("home", locale),
+      siteName: ENTITY.name,
+      title: entity.siteTitleDefault,
+      description: entity.shortDescription,
+      images: [
+        {
+          url: absoluteUrl("/opengraph-image"),
+          width: 1200,
+          height: 630,
+          alt: entity.ogAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: entity.siteTitleDefault,
+      description: entity.shortDescription,
+      images: [
+        {
+          url: absoluteUrl("/twitter-image"),
+          alt: entity.ogAlt,
+        },
+      ],
+    },
+  };
+}
+
+export function buildPageMetadata(route: RouteKey, locale: Locale): Metadata {
   const t = getDictionary(locale);
+  const entity = getLocalizedEntity(locale);
+  const alternates = getRouteAlternates(route, locale);
+  const pageUrl = alternates.canonical;
+  const alternateOgLocales = LOCALES.filter((code) => code !== locale).map(
+    (code) => OG_LOCALE[code],
+  );
+
+  const pageMeta = t.metadata.pages[route];
+  const ogDescription =
+    route === "perChi" ? t.metadata.pages.perChi.ogDescription : pageMeta.description;
+  const ogTitle =
+    route === "home" ? pageMeta.title : `${pageMeta.title} — ${ENTITY.name}`;
+
+  return {
+    title: route === "home" ? { absolute: pageMeta.title } : pageMeta.title,
+    description: pageMeta.description,
+    alternates,
+    openGraph: {
+      type: "website",
+      locale: OG_LOCALE[locale],
+      alternateLocale: alternateOgLocales,
+      siteName: ENTITY.name,
+      url: pageUrl,
+      title: ogTitle,
+      description: ogDescription,
+      images: [
+        {
+          url: absoluteUrl("/opengraph-image"),
+          width: 1200,
+          height: 630,
+          alt: entity.ogAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description: ogDescription,
+      images: [
+        {
+          url: absoluteUrl("/twitter-image"),
+          alt: entity.ogAlt,
+        },
+      ],
+    },
+  };
+}
+
+export function personJsonLd(locale: Locale = "it") {
+  const entity = getLocalizedEntity(locale);
   return {
     "@type": "Person",
     "@id": `${siteUrl}/#person`,
-    name: siteName,
-    url: siteUrl,
-    image: absoluteUrl("/portrait.jpg"),
-    jobTitle: t.metadata.jobTitle,
-    description: t.metadata.siteDescription,
+    name: ENTITY.name,
+    url: getAbsoluteLocalizedUrl("home", locale),
+    image: absoluteUrl(ENTITY.portraitPath),
+    jobTitle: entity.jobTitle,
+    description: entity.shortDescription,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Varese",
-      addressCountry: "IT",
+      addressLocality: ENTITY.address.locality,
+      addressRegion: ENTITY.address.region,
+      addressCountry: ENTITY.address.countryCode,
     },
-    sameAs: [githubUrl],
-    knowsAbout: [
-      "Cybersecurity",
-      "Penetration Testing",
-      "Offensive Security",
-      "DevSecOps",
-      "Cloud Security Hardening",
-      "Secure Code Review",
-      "AI & MLOps Security",
-      "Next.js & TypeScript Security",
-    ],
+    sameAs: [...ENTITY.sameAs],
+    knowsAbout: [...ENTITY.knowsAbout],
   };
 }
 
@@ -52,8 +160,8 @@ export function websiteJsonLd(locale: Locale = "it") {
   return {
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
-    url: siteUrl,
-    name: siteName,
+    url: getAbsoluteLocalizedUrl("home", locale),
+    name: ENTITY.name,
     description: t.jsonLd.websiteDescription,
     inLanguage: INTL_LOCALE[locale],
     publisher: { "@id": `${siteUrl}/#person` },
@@ -62,18 +170,23 @@ export function websiteJsonLd(locale: Locale = "it") {
 
 export function serviceJsonLd(locale: Locale = "it") {
   const t = getDictionary(locale);
+  const entity = getLocalizedEntity(locale);
   return {
     "@type": "ProfessionalService",
     "@id": `${siteUrl}/#service`,
-    name: siteName,
-    url: siteUrl,
-    image: absoluteUrl("/portrait.jpg"),
+    name: ENTITY.name,
+    url: getAbsoluteLocalizedUrl("home", locale),
+    image: absoluteUrl(ENTITY.portraitPath),
     description: t.jsonLd.serviceDescription,
-    areaServed: { "@type": "Country", name: t.metadata.countryName },
+    areaServed: entity.areaServed.map((area) => ({
+      "@type": area.type,
+      name: area.name,
+    })),
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Varese",
-      addressCountry: "IT",
+      addressLocality: ENTITY.address.locality,
+      addressRegion: ENTITY.address.region,
+      addressCountry: ENTITY.address.countryCode,
     },
     founder: { "@id": `${siteUrl}/#person` },
     makesOffer: t.jsonLd.offers.map((offer) => ({

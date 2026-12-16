@@ -3,9 +3,8 @@ import { cookies, headers } from "next/headers";
 import { isLocale, LOCALE_COOKIE, resolveAcceptLanguage, type Locale } from "./config";
 
 /**
- * Resolves the active locale for the current request:
- * 1. Explicit user preference saved in cookie
- * 2. Browser Accept-Language detection (IT / DE / fallback EN)
+ * Resolves a best-effort locale for dynamic API routes only (e.g. booking error messages).
+ * Public pages and layouts MUST NOT call this helper — page language is strictly URL-driven.
  */
 export async function getRequestLocale(): Promise<Locale> {
   const cookieStore = await cookies();

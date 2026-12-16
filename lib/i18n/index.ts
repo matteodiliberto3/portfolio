@@ -11,8 +11,9 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
 };
 
 export function getDictionary(locale: Locale): Dictionary {
-  return DICTIONARIES[locale] ?? DICTIONARIES.en;
+  return DICTIONARIES[locale] ?? DICTIONARIES.it;
 }
 
 export * from "./config";
+export * from "./routes";
 export type { BuyerSegmentCopy, Dictionary } from "./dictionaries/types";

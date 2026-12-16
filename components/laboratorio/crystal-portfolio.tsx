@@ -12,8 +12,8 @@ export function CrystalPortfolio() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let width = (canvas.width = canvas.parentElement?.clientWidth || 900);
-    let height = (canvas.height = canvas.parentElement?.clientHeight || 540);
+    const width = (canvas.width = canvas.parentElement?.clientWidth || 900);
+    const height = (canvas.height = canvas.parentElement?.clientHeight || 540);
 
     const mouse = { x: width / 2, y: height / 2, tx: width / 2, ty: height / 2 };
 
