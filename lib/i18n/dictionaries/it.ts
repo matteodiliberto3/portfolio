@@ -39,6 +39,26 @@ export const it: Dictionary = {
         description:
           "Trenta minuti su Google Meet con Matteo Di Liberto, consulente indipendente in cybersecurity offensiva, per valutare rischi concreti e perimetro di verifica.",
       },
+      chiSono: {
+        title: "Chi sono — Offensive Security Consultant",
+        description:
+          "Chi è Matteo Di Liberto: consulente indipendente in cybersecurity offensiva specializzato in Ethical Hacking, Penetration Testing e Vulnerability Assessment a Gallarate, Varese, Milano e in Lombardia.",
+      },
+      penetrationTesting: {
+        title: "Penetration Testing — Verifiche Manuali di Sicurezza",
+        description:
+          "Servizio di Penetration Testing manuale su applicazioni web, API e perimetri esposti per PMI, software house e aziende in Lombardia e Italia. Evidenze riproducibili e priorità operative di remediation.",
+      },
+      vulnerabilityAssessment: {
+        title: "Vulnerability Assessment — Analisi e Prioritizzazione Rischi",
+        description:
+          "Servizio di Vulnerability Assessment per aziende e PMI: individuazione, validazione manuale e prioritizzazione delle vulnerabilità su sistemi, accessi e applicazioni prima di interventi mirati.",
+      },
+      collaborazioni: {
+        title: "Collaborazioni — Partner Tecnico per MSP, IT, Software House e Studi Legali",
+        description:
+          "Collaborazioni indipendenti in cybersecurity offensiva per MSP, fornitori IT, software house, studi legali e consulenti GDPR. Affiancamento tecnico su penetration testing e vulnerability assessment senza sostituire il fornitore IT.",
+      },
     },
   },
   jsonLd: {
@@ -60,7 +80,7 @@ export const it: Dictionary = {
       {
         name: "Ethical Hacking & Security Assessment",
         description:
-          "Verifiche offensive mirate su sistemi, applicazioni e processi di sviluppo (con supporto tecnico su secure code review e DevSecOps) e indicazioni operative di remediation.",
+          "Verifiche offensive mirate su sistemi, applicazioni e controlli di accesso su scope concordato, con indicazioni operative di remediation.",
       },
     ],
     faqs: [
@@ -98,6 +118,8 @@ export const it: Dictionary = {
       home: "Home",
       perChi: "Per chi",
       metodologia: "Metodo",
+      collaborazioni: "Collaborazioni",
+      chiSono: "Chi sono",
     },
     cta: "PRENOTA UN PRIMO CONFRONTO",
   },
@@ -166,8 +188,11 @@ export const it: Dictionary = {
   footer: {
     ariaLabel: "Informazioni professionali e collegamenti",
     navLabel: "Pagine",
+    servicesLabel: "Servizi",
     profilesLabel: "Profili verificati",
     bookingLabel: "Prenota",
+    penetrationTestingLabel: "Penetration Testing",
+    vulnerabilityAssessmentLabel: "Vulnerability Assessment",
   },
   perChi: {
     headingLine1: "IL RISCHIO NON GUARDA",

@@ -39,6 +39,26 @@ export const de: Dictionary = {
         description:
           "Dreißig Minuten über Google Meet mit Matteo Di Liberto, unabhängiger Berater für offensive IT-Sicherheit, zur Einordnung konkreter Risiken und Prüfschritte.",
       },
+      chiSono: {
+        title: "Über mich — Unabhängiger Berater für offensive IT-Sicherheit",
+        description:
+          "Über Matteo Di Liberto: unabhängiger Berater für offensive IT-Sicherheit mit Fokus auf Ethical Hacking, Penetrationstests und Schwachstellenanalysen in der Lombardei, Italien und remote.",
+      },
+      penetrationTesting: {
+        title: "Penetrationstests — Manuelle offensive Sicherheitsprüfungen",
+        description:
+          "Manuelle Penetrationstests für Webanwendungen, APIs und exponierte Systeme für KMU, Softwarehäuser und Unternehmen. Reproduzierbare Nachweise und klare Prioritäten für die Behebung.",
+      },
+      vulnerabilityAssessment: {
+        title: "Schwachstellenanalyse — Systematische Risikobewertung & Priorisierung",
+        description:
+          "Strukturierte Schwachstellenanalyse (Vulnerability Assessment) für Unternehmen: Erkennung, manuelle Bewertung und Priorisierung von Sicherheitslücken in Systemen, Zugriffen und Anwendungen.",
+      },
+      collaborazioni: {
+        title: "Partnerschaften — Unabhängige Sicherheitsprüfungen für MSPs, IT & Kanzleien",
+        description:
+          "Unabhängige Zusammenarbeit in der offensiven IT-Sicherheit für MSPs, IT-Dienstleister, Softwarehäuser, Kanzleien und Datenschutzberater. Technische Ergänzung ohne Ersatz Ihres IT-Partners.",
+      },
     },
   },
   jsonLd: {
@@ -60,7 +80,7 @@ export const de: Dictionary = {
       {
         name: "Ethical Hacking & Security Assessment",
         description:
-          "Gezielte offensive Sicherheitsprüfungen für Systeme, Anwendungen und Entwicklungsprozesse (einschließlich ergänzender technischer Unterstützung bei Secure Code Review und DevSecOps) mit konkreten Handlungsempfehlungen.",
+          "Gezielte offensive Sicherheitsprüfungen für Systeme, Anwendungen und Zugriffskontrollen innerhalb eines vereinbarten Scopes mit konkreten Handlungsempfehlungen.",
       },
     ],
     faqs: [
@@ -98,6 +118,8 @@ export const de: Dictionary = {
       home: "Home",
       perChi: "Für wen",
       metodologia: "Methode",
+      collaborazioni: "Partnerschaften",
+      chiSono: "Über mich",
     },
     cta: "ERSTGESPRÄCH VEREINBAREN",
   },
@@ -166,8 +188,11 @@ export const de: Dictionary = {
   footer: {
     ariaLabel: "Berufliche Angaben und Links",
     navLabel: "Seiten",
+    servicesLabel: "Leistungen",
     profilesLabel: "Verifizierte Profile",
     bookingLabel: "Termin",
+    penetrationTestingLabel: "Penetrationstests",
+    vulnerabilityAssessmentLabel: "Schwachstellenanalyse",
   },
   perChi: {
     headingLine1: "RISIKEN ACHTEN NICHT",

@@ -32,8 +32,9 @@ export const ENTITY = {
     "Web Application Security",
     "API Security",
     "Network Security",
-    "Secure Code Review",
-    "DevSecOps",
+    "Software Development",
+    "Networking",
+    "Web Technologies",
   ] as const,
   localized: {
     it: {

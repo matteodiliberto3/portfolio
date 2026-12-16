@@ -213,6 +213,65 @@ export function faqJsonLd(locale: Locale = "it") {
   };
 }
 
+export function breadcrumbJsonLd(
+  items: ReadonlyArray<{ name: string; url: string }>,
+) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+export function profilePageJsonLd(locale: Locale = "it") {
+  const t = getDictionary(locale);
+  const url = getAbsoluteLocalizedUrl("chiSono", locale);
+  return {
+    "@type": "ProfilePage",
+    "@id": `${url}#profile`,
+    url,
+    inLanguage: INTL_LOCALE[locale],
+    name: t.metadata.pages.chiSono.title,
+    description: t.metadata.pages.chiSono.description,
+    mainEntity: { "@id": `${siteUrl}/#person` },
+    isPartOf: { "@id": `${siteUrl}/#website` },
+  };
+}
+
+export function serviceDetailJsonLd(
+  route: "penetrationTesting" | "vulnerabilityAssessment" | "collaborazioni",
+  locale: Locale = "it",
+  serviceType: string,
+  audienceTypes: readonly string[],
+) {
+  const t = getDictionary(locale);
+  const entity = getLocalizedEntity(locale);
+  const url = getAbsoluteLocalizedUrl(route, locale);
+  const page = t.metadata.pages[route];
+
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    url,
+    name: page.title,
+    serviceType,
+    description: page.description,
+    provider: { "@id": `${siteUrl}/#person` },
+    areaServed: entity.areaServed.map((area) => ({
+      "@type": area.type,
+      name: area.name,
+    })),
+    audience: {
+      "@type": "BusinessAudience",
+      audienceType: audienceTypes.join(", "),
+    },
+  };
+}
+
 export function graphJsonLd(nodes: object[]) {
   return {
     "@context": "https://schema.org",

@@ -39,6 +39,26 @@ export const en: Dictionary = {
         description:
           "Thirty minutes on Google Meet with Matteo Di Liberto, Independent Offensive Security Consultant, to review your systems, concrete risks, and assessment scope.",
       },
+      chiSono: {
+        title: "About — Independent Offensive Security Consultant",
+        description:
+          "About Matteo Di Liberto: Independent Offensive Security Consultant focused on Ethical Hacking, Penetration Testing, and Vulnerability Assessment across Varese, Milan, Lombardy, Italy, and remotely.",
+      },
+      penetrationTesting: {
+        title: "Penetration Testing — Manual Offensive Security Assessments",
+        description:
+          "Manual Penetration Testing for web applications, APIs, and exposed systems for SMEs, software houses, and organizations in Italy and Europe. Reproducible evidence and actionable remediation priorities.",
+      },
+      vulnerabilityAssessment: {
+        title: "Vulnerability Assessment — Exposure Mapping & Prioritization",
+        description:
+          "Structured Vulnerability Assessment for businesses and technical teams: identification, manual triage, and operational prioritization of security exposures across systems, access controls, and applications.",
+      },
+      collaborazioni: {
+        title: "Partnerships — Independent Security Testing for MSPs, Software Houses & Advisors",
+        description:
+          "Independent offensive cybersecurity partnerships for MSPs, IT providers, software houses, law firms, and GDPR advisors. Technical security verification alongside your team without replacing your IT provider.",
+      },
     },
   },
   jsonLd: {
@@ -60,7 +80,7 @@ export const en: Dictionary = {
       {
         name: "Ethical Hacking & Security Assessment",
         description:
-          "Targeted offensive security reviews across systems, applications, and development workflows (including secondary technical support on secure code review and DevSecOps) with actionable remediation guidance.",
+          "Targeted offensive security reviews across systems, applications, and access controls within an agreed scope, delivered with actionable remediation guidance.",
       },
     ],
     faqs: [
@@ -98,6 +118,8 @@ export const en: Dictionary = {
       home: "Home",
       perChi: "Who it's for",
       metodologia: "Method",
+      collaborazioni: "Partnerships",
+      chiSono: "About",
     },
     cta: "BOOK AN INITIAL CALL",
   },
@@ -166,8 +188,11 @@ export const en: Dictionary = {
   footer: {
     ariaLabel: "Professional details and links",
     navLabel: "Pages",
+    servicesLabel: "Services",
     profilesLabel: "Verified profiles",
     bookingLabel: "Book a call",
+    penetrationTestingLabel: "Penetration Testing",
+    vulnerabilityAssessmentLabel: "Vulnerability Assessment",
   },
   perChi: {
     headingLine1: "RISK DOESN'T CHECK",

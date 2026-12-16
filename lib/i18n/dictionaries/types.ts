@@ -32,6 +32,10 @@ export interface Dictionary {
       perChi: { title: string; description: string; ogDescription: string };
       metodologia: { title: string; description: string };
       prenota: { title: string; description: string };
+      chiSono: { title: string; description: string };
+      penetrationTesting: { title: string; description: string };
+      vulnerabilityAssessment: { title: string; description: string };
+      collaborazioni: { title: string; description: string };
     };
   };
   jsonLd: {
@@ -47,6 +51,8 @@ export interface Dictionary {
       home: string;
       perChi: string;
       metodologia: string;
+      chiSono: string;
+      collaborazioni: string;
     };
     cta: string;
   };
@@ -94,8 +100,11 @@ export interface Dictionary {
   footer: {
     ariaLabel: string;
     navLabel: string;
+    servicesLabel: string;
     profilesLabel: string;
     bookingLabel: string;
+    penetrationTestingLabel: string;
+    vulnerabilityAssessmentLabel: string;
   };
   perChi: {
     headingLine1: string;

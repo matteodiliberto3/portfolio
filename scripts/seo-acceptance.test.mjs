@@ -40,7 +40,30 @@ const ROUTE_MATRIX = {
   perChi: { it: "/per-chi", en: "/en/who-its-for", de: "/de/fuer-wen" },
   metodologia: { it: "/metodologia", en: "/en/methodology", de: "/de/methodik" },
   prenota: { it: "/prenota", en: "/en/book", de: "/de/termin" },
+  chiSono: { it: "/chi-sono", en: "/en/about", de: "/de/ueber-mich" },
+  penetrationTesting: {
+    it: "/servizi/penetration-testing",
+    en: "/en/services/penetration-testing",
+    de: "/de/leistungen/penetrationstests",
+  },
+  vulnerabilityAssessment: {
+    it: "/servizi/vulnerability-assessment",
+    en: "/en/services/vulnerability-assessment",
+    de: "/de/leistungen/schwachstellenanalyse",
+  },
+  collaborazioni: {
+    it: "/collaborazioni",
+    en: "/en/partnerships",
+    de: "/de/partnerschaften",
+  },
 };
+
+const P1_ROUTE_KEYS = [
+  "chiSono",
+  "penetrationTesting",
+  "vulnerabilityAssessment",
+  "collaborazioni",
+];
 
 const LOCALES = ["it", "en", "de"];
 const ROUTE_KEYS = Object.keys(ROUTE_MATRIX);
@@ -233,7 +256,7 @@ after(() => {
   }
 });
 
-test("All 12 public routes return HTTP 200 without redirects and correct <html lang>", async () => {
+test("All 24 public routes return HTTP 200 without redirects and correct <html lang>", async () => {
   for (const entry of ALL_PUBLIC_ROUTES) {
     const res = await fetch(`${baseUrl}${entry.path}`, {
       headers: reqHeaders(),
@@ -480,6 +503,8 @@ test("Heading hierarchy is valid across all public routes", async () => {
       assert.equal(h2s.length, 3, `Expected 3 H2 pillar headings on ${entry.path}`);
     } else if (entry.routeKey === "perChi") {
       assert.equal(h2s.length, 3, `Expected 3 H2 segment headings on ${entry.path}`);
+    } else if (P1_ROUTE_KEYS.includes(entry.routeKey)) {
+      assert.ok(h2s.length >= 5, `Expected >=5 H2 headings on P1 commercial page ${entry.path}, got ${h2s.length}`);
     }
   }
 });
@@ -494,15 +519,36 @@ test("JSON-LD validity, stable @id anchors, Entity SEO consistency, and zero out
     }
 
     const blocks = getJsonLdBlocks(html);
-    assert.equal(blocks.length, 1, `Expected 1 JSON-LD script block on ${entry.path}`);
-    const graph = blocks[0]["@graph"];
-    assert.ok(Array.isArray(graph), `Missing @graph on ${entry.path}`);
+    const expectedBlocks = P1_ROUTE_KEYS.includes(entry.routeKey) ? 2 : 1;
+    assert.equal(
+      blocks.length,
+      expectedBlocks,
+      `Expected ${expectedBlocks} JSON-LD script block(s) on ${entry.path}, got ${blocks.length}`,
+    );
+    const allNodes = blocks.flatMap((b) => (Array.isArray(b["@graph"]) ? b["@graph"] : [b]));
+    const person = allNodes.find((n) => n["@type"] === "Person");
+    const website = allNodes.find((n) => n["@type"] === "WebSite");
+    const service = allNodes.find((n) => n["@type"] === "ProfessionalService");
 
-    const person = graph.find((n) => n["@type"] === "Person");
-    const website = graph.find((n) => n["@type"] === "WebSite");
-    const service = graph.find((n) => n["@type"] === "ProfessionalService");
+    assert.ok(person && website && service, `Incomplete base JSON-LD graph on ${entry.path}`);
 
-    assert.ok(person && website && service, `Incomplete JSON-LD graph on ${entry.path}`);
+    if (entry.routeKey === "chiSono") {
+      const profile = allNodes.find((n) => n["@type"] === "ProfilePage");
+      const breadcrumb = allNodes.find((n) => n["@type"] === "BreadcrumbList");
+      assert.ok(profile, `Missing ProfilePage JSON-LD on ${entry.path}`);
+      assert.equal(profile.mainEntity?.["@id"], `${CANONICAL_ORIGIN}/#person`);
+      assert.ok(breadcrumb, `Missing BreadcrumbList JSON-LD on ${entry.path}`);
+    } else if (
+      entry.routeKey === "penetrationTesting" ||
+      entry.routeKey === "vulnerabilityAssessment" ||
+      entry.routeKey === "collaborazioni"
+    ) {
+      const detailService = allNodes.find((n) => n["@type"] === "Service");
+      const breadcrumb = allNodes.find((n) => n["@type"] === "BreadcrumbList");
+      assert.ok(detailService, `Missing Service JSON-LD on ${entry.path}`);
+      assert.equal(detailService.provider?.["@id"], `${CANONICAL_ORIGIN}/#person`);
+      assert.ok(breadcrumb, `Missing BreadcrumbList JSON-LD on ${entry.path}`);
+    }
     assert.equal(person["@id"], `${CANONICAL_ORIGIN}/#person`);
     assert.equal(website["@id"], `${CANONICAL_ORIGIN}/#website`);
     assert.equal(service["@id"], `${CANONICAL_ORIGIN}/#service`);
@@ -595,7 +641,49 @@ test("Internal links are localized per language and all discovered public routes
   }
 });
 
-test("sitemap.xml includes all 12 canonical URLs with reciprocal hreflang and excludes noindex/redirect URLs", async () => {
+test("P1 commercial pages render full SSR content and semantic internal cross-links", async () => {
+  for (const locale of LOCALES) {
+    const ptPath = ROUTE_MATRIX.penetrationTesting[locale];
+    const vaPath = ROUTE_MATRIX.vulnerabilityAssessment[locale];
+    const partnerPath = ROUTE_MATRIX.collaborazioni[locale];
+    const aboutPath = ROUTE_MATRIX.chiSono[locale];
+    const bookPath = ROUTE_MATRIX.prenota[locale];
+
+    // Penetration Testing <-> Vulnerability Assessment + booking
+    const ptHtml = stripScriptsAndStyles(
+      await (await fetch(`${baseUrl}${ptPath}`, { headers: reqHeaders() })).text(),
+    );
+    assert.ok(ptHtml.includes(`href="${vaPath}"`), `${ptPath} must link to ${vaPath}`);
+    assert.ok(ptHtml.includes(`href="${bookPath}"`), `${ptPath} must link to ${bookPath}`);
+    assert.ok(ptHtml.includes("<table"), `${ptPath} must include semantic comparison <table>`);
+
+    const vaHtml = stripScriptsAndStyles(
+      await (await fetch(`${baseUrl}${vaPath}`, { headers: reqHeaders() })).text(),
+    );
+    assert.ok(vaHtml.includes(`href="${ptPath}"`), `${vaPath} must link to ${ptPath}`);
+    assert.ok(vaHtml.includes(`href="${bookPath}"`), `${vaPath} must link to ${bookPath}`);
+    assert.ok(vaHtml.includes("<table"), `${vaPath} must include semantic comparison <table>`);
+
+    // Partnerships -> PT, VA, booking
+    const partnerHtml = stripScriptsAndStyles(
+      await (await fetch(`${baseUrl}${partnerPath}`, { headers: reqHeaders() })).text(),
+    );
+    assert.ok(partnerHtml.includes(`href="${ptPath}"`), `${partnerPath} must link to ${ptPath}`);
+    assert.ok(partnerHtml.includes(`href="${vaPath}"`), `${partnerPath} must link to ${vaPath}`);
+    assert.ok(partnerHtml.includes(`href="${bookPath}"`), `${partnerPath} must link to ${bookPath}`);
+    assert.ok(partnerHtml.includes("MSP"), `${partnerPath} must mention MSP`);
+
+    // About -> LinkedIn, GitHub, PT, booking
+    const aboutHtml = stripScriptsAndStyles(
+      await (await fetch(`${baseUrl}${aboutPath}`, { headers: reqHeaders() })).text(),
+    );
+    assert.ok(aboutHtml.includes(LINKEDIN_URL), `${aboutPath} must link to LinkedIn`);
+    assert.ok(aboutHtml.includes(GITHUB_URL), `${aboutPath} must link to GitHub`);
+    assert.ok(aboutHtml.includes(`href="${bookPath}"`), `${aboutPath} must link to ${bookPath}`);
+  }
+});
+
+test("sitemap.xml includes all 24 canonical URLs with reciprocal hreflang and excludes noindex/redirect URLs", async () => {
   const res = await fetch(`${baseUrl}/sitemap.xml`, { headers: reqHeaders() });
   assert.equal(res.status, 200);
   assert.ok((res.headers.get("content-type") ?? "").includes("xml"));
@@ -636,7 +724,7 @@ test("robots.txt enforces environment-appropriate policy (disallow on preview, a
   }
 });
 
-test("llms.txt is valid, synchronized with Entity SSOT, and lists all 12 canonical URLs", async () => {
+test("llms.txt is valid, synchronized with Entity SSOT, and lists all 24 canonical URLs", async () => {
   const res = await fetch(`${baseUrl}/llms.txt`, { headers: reqHeaders() });
   assert.equal(res.status, 200);
   assert.ok((res.headers.get("content-type") ?? "").includes("text/plain"));

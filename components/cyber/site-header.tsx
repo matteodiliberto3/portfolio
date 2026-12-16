@@ -6,19 +6,25 @@ import { ArrowIcon } from "@/components/cyber/arrow-icon";
 import { LanguageSwitcher } from "@/components/cyber/language-switcher";
 import { FixedLocaleLabel } from "@/components/i18n/fixed-locale-label";
 import { useI18n } from "@/components/i18n/locale-provider";
-import { getDictionary, getLocalizedPath, LOCALES, type RouteKey } from "@/lib/i18n";
+import { getDictionary, getLocalizedPath, LOCALES } from "@/lib/i18n";
 
-const NAV_ROUTES: ReadonlyArray<{ key: Exclude<RouteKey, "prenota"> }> = [
+type HeaderNavKey = "home" | "perChi" | "metodologia" | "collaborazioni" | "chiSono";
+
+const NAV_ROUTES: ReadonlyArray<{ key: HeaderNavKey }> = [
   { key: "home" },
   { key: "perChi" },
   { key: "metodologia" },
+  { key: "collaborazioni" },
+  { key: "chiSono" },
 ];
 
-const ALL_NAV_LABELS = {
+const ALL_NAV_LABELS: Record<HeaderNavKey, string[]> = {
   home: LOCALES.map((l) => getDictionary(l).header.nav.home),
   perChi: LOCALES.map((l) => getDictionary(l).header.nav.perChi),
   metodologia: LOCALES.map((l) => getDictionary(l).header.nav.metodologia),
-} as const;
+  collaborazioni: LOCALES.map((l) => getDictionary(l).header.nav.collaborazioni),
+  chiSono: LOCALES.map((l) => getDictionary(l).header.nav.chiSono),
+};
 
 const ALL_CTA_LABELS = LOCALES.map((l) => getDictionary(l).header.cta);
 
@@ -26,7 +32,7 @@ export function SiteHeader({
   active,
   hideOnScrollMiddle = false,
 }: {
-  active: "home" | "per-chi" | "metodologia";
+  active: "home" | "per-chi" | "metodologia" | "collaborazioni" | "chi-sono" | "servizi";
   hideOnScrollMiddle?: boolean;
 }) {
   const { locale, t } = useI18n();
@@ -76,7 +82,14 @@ export function SiteHeader({
     }
   }, [isHidden]);
 
-  const activeRouteKey = active === "per-chi" ? "perChi" : active;
+  const activeRouteKey: HeaderNavKey | null =
+    active === "per-chi"
+      ? "perChi"
+      : active === "chi-sono"
+        ? "chiSono"
+        : active === "servizi"
+          ? null
+          : active;
 
   return (
     <header
